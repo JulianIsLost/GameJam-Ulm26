@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 enum State { PATROL, FLEE }
 
+@export_group("Movement")
 @export var patrol_speed = 150
 
 @onready var wall_ray: RayCast2D = $WallRay
