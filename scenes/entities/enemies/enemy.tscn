@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dwldhqg3x8f3m"]
+
+[ext_resource type="Script" uid="uid://cfl7jkk7ydwci" path="res://src/entitites/enemy.gd" id="1_yfmsl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir4ge"]
+size = Vector2(40, 39)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08t41"]
+radius = 131.00381
+
+[node name="Enemy" type="CharacterBody2D" unique_id=663498234]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_yfmsl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1124233916]
+shape = SubResource("RectangleShape2D_ir4ge")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1326405150]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(1, 0, 0, 1)
+
+[node name="WallRay" type="RayCast2D" parent="." unique_id=1419206015]
+target_position = Vector2(25, 0)
+collision_mask = 2
+
+[node name="LedgeRay" type="RayCast2D" parent="." unique_id=952950295]
+position = Vector2(20, 0)
+target_position = Vector2(0, 25)
+collision_mask = 4
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=2098337775]
+position = Vector2(-20, -20)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=1708847071]
+position = Vector2(20, 20)
+shape = SubResource("CircleShape2D_08t41")
