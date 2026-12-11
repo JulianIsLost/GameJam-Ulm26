@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cyc1h402xvmeg"]
+
+[ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="1_d74vv"]
+[ext_resource type="PackedScene" uid="uid://c1s6vnydy315q" path="res://scenes/components/platform.tscn" id="2_5fiss"]
+
+[node name="DummyLevel" type="Node2D" unique_id=547347822]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1746336377]
+position = Vector2(194, -247)
+scale = Vector2(18.090578, -8.928446)
+
+[node name="Player" parent="." unique_id=1573041837 instance=ExtResource("1_d74vv")]
+position = Vector2(-23, -299)
+
+[node name="Platform" parent="." unique_id=1778486177 instance=ExtResource("2_5fiss")]
+position = Vector2(-334, -52.000004)
+scale = Vector2(15.116657, 1.2006977)
+
+[node name="Platform2" parent="." unique_id=1513159320 instance=ExtResource("2_5fiss")]
+position = Vector2(339, -190)
+scale = Vector2(10.060047, 1.0974404)
