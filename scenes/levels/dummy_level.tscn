@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="1_d74vv"]
 [ext_resource type="PackedScene" uid="uid://c1s6vnydy315q" path="res://scenes/components/platform.tscn" id="2_5fiss"]
+[ext_resource type="PackedScene" uid="uid://dwldhqg3x8f3m" path="res://scenes/entities/enemies/enemy.tscn" id="3_5fiss"]
 
 [node name="DummyLevel" type="Node2D" unique_id=547347822]
 
@@ -19,3 +20,6 @@ scale = Vector2(15.116657, 1.2006977)
 [node name="Platform2" parent="." unique_id=1513159320 instance=ExtResource("2_5fiss")]
 position = Vector2(339, -190)
 scale = Vector2(10.060047, 1.0974404)
+
+[node name="Enemy" parent="." unique_id=663498234 instance=ExtResource("3_5fiss")]
+position = Vector2(370, -236)
