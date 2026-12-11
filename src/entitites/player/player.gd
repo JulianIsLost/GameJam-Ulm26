@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-
+@export_group("Movement")
 @export var speed = 300.0
 @export var jump_velocity = -400.0
 

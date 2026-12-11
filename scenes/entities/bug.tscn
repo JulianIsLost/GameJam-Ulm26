@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cjhxq340g312f"]
+
+[ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_dmxo7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5o0j"]
+size = Vector2(40, 40)
+
+[node name="Bug" type="Area2D" unique_id=1353190455]
+collision_layer = 16
+script = ExtResource("1_dmxo7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1609105313]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2144300137]
+shape = SubResource("RectangleShape2D_m5o0j")
