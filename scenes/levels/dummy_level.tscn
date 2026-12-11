@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c1s6vnydy315q" path="res://scenes/components/platform.tscn" id="2_5fiss"]
 [ext_resource type="PackedScene" uid="uid://dwldhqg3x8f3m" path="res://scenes/entities/enemies/enemy.tscn" id="3_5fiss"]
 [ext_resource type="PackedScene" uid="uid://cjhxq340g312f" path="res://scenes/entities/bug.tscn" id="4_tlv51"]
+[ext_resource type="PackedScene" uid="uid://bhuv1i70lnhjn" path="res://scenes/components/chest.tscn" id="5_8bdtt"]
+[ext_resource type="PackedScene" uid="uid://dud6cpjlhu4qr" path="res://scenes/ui/inventory/inventory_ui.tscn" id="6_4xtod"]
 
 [node name="DummyLevel" type="Node2D" unique_id=547347822]
 
@@ -13,6 +15,7 @@ scale = Vector2(18.090578, -8.928446)
 
 [node name="Player" parent="." unique_id=1573041837 instance=ExtResource("1_d74vv")]
 position = Vector2(-23, -299)
+jump_velocity = -600.0
 
 [node name="Platform" parent="." unique_id=1778486177 instance=ExtResource("2_5fiss")]
 position = Vector2(-334, -52.000004)
@@ -27,3 +30,9 @@ position = Vector2(370, -236)
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("4_tlv51")]
 position = Vector2(-183, -397)
+
+[node name="Chest" parent="." unique_id=1968898995 node_paths=PackedStringArray("inventory_ui") instance=ExtResource("5_8bdtt")]
+position = Vector2(-348, -98)
+inventory_ui = NodePath("../InventoryUI")
+
+[node name="InventoryUI" parent="." unique_id=1769629606 instance=ExtResource("6_4xtod")]

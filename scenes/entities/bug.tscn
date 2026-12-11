@@ -17,3 +17,5 @@ offset_bottom = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2144300137]
 shape = SubResource("RectangleShape2D_m5o0j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
