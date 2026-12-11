@@ -1,3 +1,9 @@
-[gd_scene format=3 uid="uid://28cba14tiyvh"]
+[gd_scene format=4 uid="uid://28cba14tiyvh"]
+
+[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_55lsm"]
 
 [node name="Tilemap" type="Node2D" unique_id=1434122457]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=57376819]
+tile_map_data = PackedByteArray("AAAWACAAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAACAAAAAQACAAAAAAACAAEAAQACAAAAAAABAAEAAQABAAAAAAAAAAEAAQABAAAAAAAAAAAAAQABAAAAAAABAAAAAQABAAAAAAADAAAAAQABAAAAAAADAAEAAQABAAAAAAAEAAEAAQABAAAAAAAEAAAAAQABAAAAAAA=")
+tile_set = ExtResource("1_55lsm")
