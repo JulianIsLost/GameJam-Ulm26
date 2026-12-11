@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="4096"
-   height="4096"
-   viewBox="0 0 1083.7333 1083.7333"
+   width="512"
+   height="512"
+   viewBox="0 0 135.46666 135.46666"
    version="1.1"
    id="svg1"
    inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
@@ -23,9 +23,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
-     inkscape:zoom="0.24661688"
-     inkscape:cx="1721.2934"
-     inkscape:cy="508.88649"
+     inkscape:zoom="0.98646753"
+     inkscape:cx="201.7299"
+     inkscape:cy="286.37537"
      inkscape:window-width="1920"
      inkscape:window-height="1001"
      inkscape:window-x="-9"
@@ -33,31 +33,98 @@
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1" />
   <defs
-     id="defs1" />
+     id="defs1">
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect2"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1"
+       radius="0"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect1"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1"
+       radius="0"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+  </defs>
   <g
      inkscape:label="Ebene 1"
      inkscape:groupmode="layer"
      id="layer1">
     <rect
-       style="fill:#008000;stroke-width:3.06501"
+       style="fill:#008000;stroke-width:0.383126"
        id="rect1"
-       width="67.73333"
-       height="67.73333"
+       width="8.4666662"
+       height="8.4666662"
        x="0"
        y="0" />
     <rect
-       style="fill:#ffffff;stroke-width:3.06501"
-       id="rect1-8"
-       width="67.73333"
-       height="67.73333"
-       x="67.73333"
-       y="9.5367432e-07" />
+       style="fill:#00ff00;stroke-width:0.383126"
+       id="rect1-6"
+       width="8.4666662"
+       height="8.4666662"
+       x="8.4666662"
+       y="-5.9604645e-08" />
     <rect
-       style="fill:#00ff00;stroke-width:3.06501"
-       id="rect1-8-1"
-       width="67.73333"
-       height="67.73333"
-       x="135.46666"
-       y="9.5367432e-07" />
+       style="fill:#786721;stroke-width:0.383126"
+       id="rect1-6-65"
+       width="8.4666662"
+       height="8.4666662"
+       x="25.399998"
+       y="-1.490116e-08" />
+    <rect
+       style="fill:#bae4e9;stroke-width:0.383126;fill-opacity:1"
+       id="rect1-6-65-3"
+       width="8.4666662"
+       height="8.4666662"
+       x="42.333332"
+       y="0.035804302" />
+    <rect
+       style="fill:#0000ff;stroke-width:0.383126"
+       id="rect1-6-6"
+       width="8.4666662"
+       height="8.4666662"
+       x="16.933332"
+       y="-2.9802322e-08" />
+    <path
+       sodipodi:type="star"
+       style="fill:#ff0000;stroke-width:0.383;stroke-dasharray:none"
+       id="path3"
+       inkscape:flatsided="true"
+       sodipodi:sides="3"
+       sodipodi:cx="48.267239"
+       sodipodi:cy="12.659482"
+       sodipodi:r1="3.8182087"
+       sodipodi:r2="1.9091043"
+       sodipodi:arg1="2.6501744"
+       sodipodi:arg2="3.697372"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="M 44.90086,14.461206 48.390089,8.8432502 51.510767,14.67399 Z"
+       inkscape:transform-center-x="0.0089674546"
+       inkscape:transform-center-y="-1.399176"
+       transform="matrix(1.2797306,-0.04205246,0.03649567,1.4745811,-24.12211,-10.969363)" />
   </g>
 </svg>
