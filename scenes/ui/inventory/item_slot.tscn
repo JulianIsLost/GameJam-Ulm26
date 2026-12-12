@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ksd6uqcrkoky"]
 
 [ext_resource type="Script" uid="uid://bqhbgbyisbmik" path="res://src/ui/inventory/item_slot.gd" id="1_dxhvd"]
+[ext_resource type="Texture2D" uid="uid://c7ttboekoj4gw" path="res://assets/visuals/Inventory.png" id="2_1y2um"]
 
 [node name="ItemSlot" type="TextureButton" unique_id=156843133]
 custom_minimum_size = Vector2(32, 32)
@@ -20,6 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("2_1y2um")
 expand_mode = 1
 stretch_mode = 5
 
