@@ -6,6 +6,7 @@ var x_offset = 250
 var y_offset = 150
 
 var new_x
+var dmg_color = Color(1.0, 0.0, 0.0, 0.596)
 
 func _init() -> void:
 	pass
@@ -16,6 +17,7 @@ func _ready() -> void:
 	transform = Transform2D(0, Vector2(player.position.x + x_offset, player.position.y - y_offset))
 	print(position.x)
 	player.player_position.connect(move_camera)
+	player.took_damage.connect(on_damage)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -27,7 +29,7 @@ func move_camera(x_position, y_position, direction, delta):
 		x_position = position.x
 	if y_position == null:
 		y_position = position.y
-		
+
 	var new_y = y_position - y_offset
 	var t
 	
@@ -41,3 +43,11 @@ func move_camera(x_position, y_position, direction, delta):
 	
 	t = Transform2D(0,Vector2(lerp_x, lerp_y))
 	transform = t
+
+func on_damage():
+	find_child("CanvasModulate").color = dmg_color
+	await get_tree().create_timer(1.0).timeout
+	find_child("CanvasModulate").color = Color(1.0, 1.0, 1.0, 1.0)
+	
+	
+	
