@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1jotn88qhgog"]
 
-[ext_resource type="Script" uid="uid://cmyn2d2i52t38" path="res://scenes/components/level_portal.gd" id="1_8a2wt"]
+[ext_resource type="Script" uid="uid://cmyn2d2i52t38" path="res://src/components/level_portal.gd" id="1_8a2wt"]
 [ext_resource type="Texture2D" uid="uid://deicdxqdpfvhx" path="res://assets/level_hier.png" id="1_ubp0g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mqrbb"]

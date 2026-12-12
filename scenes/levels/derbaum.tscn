@@ -2,13 +2,15 @@
 
 [ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_r7nl3"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_us566"]
-[ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/ui/camera.tscn" id="3_q32yx"]
+[ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_q32yx"]
 [ext_resource type="Texture2D" uid="uid://biv611eo12bly" path="res://assets/baum.png" id="4_q5vrx"]
 [ext_resource type="Texture2D" uid="uid://bx0sjnsp805mi" path="res://assets/baumast1.png" id="5_lekuk"]
 [ext_resource type="PackedScene" uid="uid://c1jotn88qhgog" path="res://scenes/components/level_portal.tscn" id="6_nygag"]
 [ext_resource type="PackedScene" uid="uid://bdrh4kru5crn6" path="res://scenes/entities/rinkelflumpser.tscn" id="7_lekuk"]
 [ext_resource type="PackedScene" uid="uid://bhuv1i70lnhjn" path="res://scenes/components/chest.tscn" id="8_nygag"]
 [ext_resource type="PackedScene" uid="uid://4vbpqf1lxao3" path="res://scenes/entities/schwupsiWanze.tscn" id="9_s1tgu"]
+[ext_resource type="PackedScene" uid="uid://dud6cpjlhu4qr" path="res://scenes/ui/inventory/inventory_ui.tscn" id="10_uvdjr"]
+[ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="11_olx4c"]
 
 [node name="BaumLevel" type="Node2D" unique_id=1845884185]
 
@@ -45,8 +47,14 @@ rotation = 0.44288814
 energy = 0.2
 shadow_enabled = true
 
-[node name="Chest" parent="." unique_id=1968898995 instance=ExtResource("8_nygag")]
+[node name="Chest" parent="." unique_id=1968898995 node_paths=PackedStringArray("inventory_ui") instance=ExtResource("8_nygag")]
 position = Vector2(561, 335)
+inventory_ui = NodePath("../InventoryUI")
 
 [node name="Bug2" parent="." unique_id=814909117 instance=ExtResource("9_s1tgu")]
 position = Vector2(485, 345)
+
+[node name="InventoryUI" parent="." unique_id=1769629606 instance=ExtResource("10_uvdjr")]
+
+[node name="Background" parent="." unique_id=954888429 instance=ExtResource("11_olx4c")]
+position = Vector2(-610, 73)
