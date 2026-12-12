@@ -1,9 +1,10 @@
 extends Area2D
 
-@export_group("Orbit Path")
 @export var radius_x: float = 40.0 # Horizontal orbit radius in pixels
 @export var radius_y: float = 24.0 # Vertical orbit radius
 @export var angular_speed: float = 3.0 # Radians per second
+
+@export var item_data: ItemData
 
 var center_position: Vector2
 var angle: float = 0.0
@@ -12,6 +13,21 @@ var angle: float = 0.0
 func _ready() -> void:
 	center_position = position # Anchor center
 	angle = randf() * TAU
+	
+	if item_data == null:
+		item_data = _create_default_item()
+
+func _create_default_item() -> ItemData:
+	var fallback := ItemData.new()
+	fallback.id = &"debug_item"
+	fallback.display_name = "Test Item"
+	fallback.description = "Placeholder item for testing."
+	
+	var placeholder_icon := PlaceholderTexture2D.new()
+	placeholder_icon.size = Vector2(32, 32)
+	fallback.icon = placeholder_icon
+	
+	return fallback
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -23,3 +39,8 @@ func _physics_process(delta: float) -> void:
 	)
 
 	position = center_position + orbit_offset
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		InventoryManager.add_item(item_data)
+		queue_free()

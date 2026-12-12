@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4vejd"]
 size = Vector2(128, 128)
 
-[node name="Player" type="CharacterBody2D" unique_id=1573041837]
+[node name="Player" type="CharacterBody2D" unique_id=1573041837 groups=["player"]]
 collision_mask = 6
 script = ExtResource("1_08t41")
 

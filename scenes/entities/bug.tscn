@@ -1,19 +1,65 @@
 [gd_scene format=3 uid="uid://cjhxq340g312f"]
 
 [ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_dmxo7"]
+[ext_resource type="Texture2D" uid="uid://cmum53mr18vub" path="res://assets/visuals/sprites/Marienkäfer_2-Sheet.png" id="2_o6tdt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5o0j"]
-size = Vector2(40, 40)
+[sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]
+radius = 12.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i845i"]
+atlas = ExtResource("2_o6tdt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbhu3"]
+atlas = ExtResource("2_o6tdt")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djgmk"]
+atlas = ExtResource("2_o6tdt")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tp0jx"]
+atlas = ExtResource("2_o6tdt")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl8qr"]
+atlas = ExtResource("2_o6tdt")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k4g7m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i845i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbhu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djgmk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tp0jx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl8qr")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [node name="Bug" type="Area2D" unique_id=1353190455]
 collision_layer = 16
 script = ExtResource("1_dmxo7")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1609105313]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2144300137]
-shape = SubResource("RectangleShape2D_m5o0j")
+shape = SubResource("CircleShape2D_djgmk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=916624036]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_k4g7m")
+animation = &"walk"
+autoplay = "walk"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
