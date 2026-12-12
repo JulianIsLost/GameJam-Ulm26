@@ -6,6 +6,7 @@
 size = Vector2(40, 40)
 
 [node name="Chest" type="Area2D" unique_id=1968898995]
+collision_layer = 0
 script = ExtResource("1_wrs7o")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=156042227]

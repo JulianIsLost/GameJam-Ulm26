@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c1jotn88qhgog" path="res://scenes/components/level_portal.tscn" id="6_nygag"]
 [ext_resource type="PackedScene" uid="uid://bdrh4kru5crn6" path="res://scenes/entities/rinkelflumpser.tscn" id="7_lekuk"]
 [ext_resource type="PackedScene" uid="uid://bhuv1i70lnhjn" path="res://scenes/components/chest.tscn" id="8_nygag"]
+[ext_resource type="PackedScene" uid="uid://4vbpqf1lxao3" path="res://scenes/entities/schwupsiWanze.tscn" id="9_s1tgu"]
 
 [node name="BaumLevel" type="Node2D" unique_id=1845884185]
 
@@ -46,3 +47,6 @@ shadow_enabled = true
 
 [node name="Chest" parent="." unique_id=1968898995 instance=ExtResource("8_nygag")]
 position = Vector2(561, 335)
+
+[node name="Bug2" parent="." unique_id=814909117 instance=ExtResource("9_s1tgu")]
+position = Vector2(485, 345)

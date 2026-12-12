@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b8ajdftjyaol8"]
+
+[ext_resource type="PackedScene" uid="uid://b0v8qil7nkqw1" path="res://scenes/background/far_background.tscn" id="1_pesyb"]
+[ext_resource type="PackedScene" uid="uid://sbkrposu4n28" path="res://scenes/background/parallax_background.tscn" id="2_rsf5d"]
+
+[node name="Background" type="Node2D" unique_id=954888429]
+
+[node name="CanvasLayer" parent="." unique_id=1158123709 instance=ExtResource("1_pesyb")]
+
+[node name="ParallaxBackground" parent="." unique_id=551274921 instance=ExtResource("2_rsf5d")]

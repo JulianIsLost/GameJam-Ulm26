@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://4vbpqf1lxao3"]
+
+[ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_a8vuw"]
+[ext_resource type="Texture2D" uid="uid://cv0x4x41pf6x2" path="res://assets/visuals/entities/sprites/Käfer_grün_2.png" id="2_gpkx0"]
+[ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="2_ro11b"]
+
+[sub_resource type="Resource" id="Resource_xe4ug"]
+script = ExtResource("2_ro11b")
+id = 2
+display_name = "Schwupsiwanze"
+icon = ExtResource("2_gpkx0")
+bug_color = Color(0, 0.85490197, 0, 1)
+metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]
+radius = 12.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m2xr8"]
+load_path = "res://.godot/imported/bugcolor.png-522603d00beff9f267871a98c363ada9.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro11b"]
+atlas = ExtResource("2_gpkx0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpkx0"]
+atlas = ExtResource("2_gpkx0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih6pv"]
+atlas = ExtResource("2_gpkx0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4dn0"]
+atlas = ExtResource("2_gpkx0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyp3f"]
+atlas = ExtResource("2_gpkx0")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k4g7m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro11b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpkx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ih6pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4dn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyp3f")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[node name="Bug" type="Area2D" unique_id=1353190455]
+collision_layer = 16
+script = ExtResource("1_a8vuw")
+item_data = SubResource("Resource_xe4ug")
+isGrounded = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2144300137]
+shape = SubResource("CircleShape2D_djgmk")
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=1535421043]
+texture_filter = 1
+texture = SubResource("CompressedTexture2D_m2xr8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=916624036]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_k4g7m")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.591503
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
