@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ustxexmj32ca"]
 
-[ext_resource type="Script" uid="uid://207u3w4fnbve" path="res://src/entitites/player/player.gd" id="1_08t41"]
+[ext_resource type="Script" uid="uid://207u3w4fnbve" path="res://src/entitites/player.gd" id="1_08t41"]
 [ext_resource type="Texture2D" uid="uid://csxj1brcawlse" path="res://assets/visuals/entities/sprites/margret.png" id="2_08t41"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4vejd"]

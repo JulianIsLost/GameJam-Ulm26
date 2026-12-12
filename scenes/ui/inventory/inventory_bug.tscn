@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjb1ej3011tv1"]
 
-[ext_resource type="Script" uid="uid://xp4oaf1nyn8i" path="res://scenes/components/inventory_bug.gd" id="1_f7enk"]
+[ext_resource type="Script" uid="uid://xp4oaf1nyn8i" path="res://src/ui/inventory/inventory_bug.gd" id="1_f7enk"]
 
 [node name="InventoryBug" type="Node2D" unique_id=1209543580]
 script = ExtResource("1_f7enk")
