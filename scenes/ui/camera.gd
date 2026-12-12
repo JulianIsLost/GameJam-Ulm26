@@ -1,7 +1,8 @@
 extends Node2D
 
-var camera_speed = 5
-var x_offset = 200
+var camera_speed_x = 1
+var camera_speed_y = 10
+var x_offset = 250
 var y_offset = 150
 
 var new_x
@@ -11,6 +12,9 @@ func _init() -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var player = get_tree().get_nodes_in_group("player")[0]
+	print(position.x)
+	transform = Transform2D(0, Vector2(player.position.x + x_offset, player.position.y - y_offset))
+	print(position.x)
 	player.player_position.connect(move_camera)
 
 
@@ -25,7 +29,6 @@ func move_camera(x_position, y_position, direction, delta):
 		y_position = position.y
 		
 	var new_y = y_position - y_offset
-	var lerped
 	var t
 	
 	if direction == -1:
@@ -33,6 +36,8 @@ func move_camera(x_position, y_position, direction, delta):
 	elif direction == 1 or new_x == null:
 		new_x = x_position + x_offset
 	
-	lerped = Vector2(position.x,position.y).lerp(Vector2(new_x,new_y),delta * camera_speed)
-	t = Transform2D(0,lerped)
+	var lerp_x = position.x + (new_x - position.x) * delta * camera_speed_x
+	var lerp_y = position.y + (new_y - position.y) * delta * camera_speed_y
+	
+	t = Transform2D(0,Vector2(lerp_x, lerp_y))
 	transform = t
