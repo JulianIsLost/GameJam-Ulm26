@@ -61,6 +61,16 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("jump") and is_on_floor():
 			velocity.y = jump_velocity
 		
+<<<<<<< HEAD
+=======
+		
+		
+	#-------------------EXTRA BUG SETTING
+	
+	if position.y > 1500:
+		on_damage()
+	
+>>>>>>> 7e2f6f6d82d91cecc05849da5551aca67280b35b
 	if direction != Input.get_axis("move_left", "move_right") and not do_slide:
 		velocity.x = 0
 	direction = Input.get_axis("move_left", "move_right")
@@ -91,6 +101,9 @@ func _ready():
 
 
 func on_hazard(body: Node2D) -> void:
+	on_damage()
+
+func on_damage():
 	took_damage.emit()
 	await get_tree().create_timer(0.2).timeout
 	get_tree().call_deferred("change_scene_to_file","res://scenes/levels/"+str(get_parent().name)+".tscn")
