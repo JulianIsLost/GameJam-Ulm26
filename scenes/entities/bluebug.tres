@@ -8,4 +8,5 @@ script = ExtResource("1_qi535")
 id = "0"
 display_name = "Rinkelflumpser"
 icon = ExtResource("1_66y6y")
+bug_hue = 0.5
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
