@@ -13,7 +13,7 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("1_dxhvd")
 
-[node name="ItemIcon" type="TextureRect" parent="." unique_id=964143327]
+[node name="SlotIcon" type="TextureRect" parent="." unique_id=964143327]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,16 +25,7 @@ texture = ExtResource("2_1y2um")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="EquippedBadge" type="Label" parent="." unique_id=1652216702]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -40.0
-offset_top = -23.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "E"
-horizontal_alignment = 1
+[node name="ItemIcon" type="TextureRect" parent="." unique_id=711429520]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
