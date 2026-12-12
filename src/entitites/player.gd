@@ -68,6 +68,9 @@ func _physics_process(delta: float) -> void:
 	
 	if position.y > 1500:
 		on_damage()
+		
+	if position.y < -2000:
+		on_damage()
 	
 
 	if direction != Input.get_axis("move_left", "move_right") and not do_slide:
