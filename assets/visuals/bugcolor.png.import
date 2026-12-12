@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx0sjnsp805mi"
-path="res://.godot/imported/baumast1.png-9e6481eed960e3bcc67ab0dc748baa58.ctex"
+uid="uid://e7rk4yc5tnjp"
+path="res://.godot/imported/bugcolor.png-05000385aa5f53cb5969b68e6b1ffc6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/baumast1.png"
-dest_files=["res://.godot/imported/baumast1.png-9e6481eed960e3bcc67ab0dc748baa58.ctex"]
+source_file="res://assets/visuals/bugcolor.png"
+dest_files=["res://.godot/imported/bugcolor.png-05000385aa5f53cb5969b68e6b1ffc6d.ctex"]
 
 [params]
 

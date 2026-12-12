@@ -125,7 +125,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5ki56")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"catch",
 "speed": 5.0
 }, {
@@ -171,7 +171,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3hm5d")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump",
 "speed": 5.0
 }, {
@@ -208,7 +208,7 @@ shape = SubResource("RectangleShape2D_4vejd")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=266550501]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_uvdjr")
-animation = &"jump"
+animation = &"catch"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1141861547]
 collision_layer = 0
@@ -218,4 +218,5 @@ collision_mask = 32
 position = Vector2(4, 1.5)
 shape = SubResource("RectangleShape2D_42nxq")
 
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="on_hazard"]

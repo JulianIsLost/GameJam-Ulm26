@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddcxaa1xpwbe7"
-path="res://.godot/imported/atlas.svg-d6d2a905773a0b4de951a2f977c51323.ctex"
+uid="uid://g0w174fyj0j7"
+path="res://.godot/imported/woosh.png-0ed245e8473aecdb251b091553428c56.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/atlas.svg"
-dest_files=["res://.godot/imported/atlas.svg-d6d2a905773a0b4de951a2f977c51323.ctex"]
+source_file="res://assets/visuals/woosh.png"
+dest_files=["res://.godot/imported/woosh.png-0ed245e8473aecdb251b091553428c56.ctex"]
 
 [params]
 
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

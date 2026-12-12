@@ -21,7 +21,7 @@ InventoryManager="*uid://de2p8ufdua7jx"
 
 [display]
 
-window/size/viewport_width=960
+window/size/viewport_width=768
 window/size/viewport_height=540
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"

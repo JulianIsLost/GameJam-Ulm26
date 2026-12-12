@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://blku4v3t7mxd7"]
 
-[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_t275y"]
+[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_t275y"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_f5jb5"]
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_frjko"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_f7rt6"]

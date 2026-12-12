@@ -2,8 +2,8 @@ extends Node2D
 
 var camera_speed_x = 1
 var camera_speed_y = 100
-var x_offset = 250
-var y_offset = 150
+var x_offset = 192
+var y_offset = 128
 
 var new_x
 var dmg_color = Color(1.0, 0.0, 0.0, 0.596)
@@ -25,9 +25,6 @@ func _ready() -> void:
 	else:
 		hide_text()
 	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func move_camera(x_position, y_position, direction, delta):
 	if x_position == null:
