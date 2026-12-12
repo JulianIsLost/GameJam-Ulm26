@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_qi535")
-id = "0"
+id = 1
 display_name = "Rinkelflumpser"
 icon = ExtResource("1_66y6y")
 bug_hue = 0.5
