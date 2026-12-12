@@ -99,7 +99,6 @@ layout_mode = 2
 [node name="InventoryBug" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer/ItemSlot1" unique_id=1758601373 instance=ExtResource("3_8pb6k")]
 sprite_frames = SubResource("SpriteFrames_8pb6k")
 autoplay = "default"
-offset = Vector2(16, 15)
 bug_id = 1
 
 [node name="ItemSlot2" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=450192400 instance=ExtResource("2_a0on1")]
@@ -127,18 +126,22 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="InventoryBug" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2/ItemSlot5" unique_id=2091367423 instance=ExtResource("3_8pb6k")]
+bug_id = 5
 
 [node name="ItemSlot6" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=225259642 instance=ExtResource("2_a0on1")]
 layout_mode = 2
 
 [node name="InventoryBug" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2/ItemSlot6" unique_id=1539072891 instance=ExtResource("3_8pb6k")]
+bug_id = 6
 
 [node name="ItemSlot7" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1643054263 instance=ExtResource("2_a0on1")]
 layout_mode = 2
 
 [node name="InventoryBug" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2/ItemSlot7" unique_id=70243611 instance=ExtResource("3_8pb6k")]
+bug_id = 7
 
 [node name="ItemSlot8" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1169547281 instance=ExtResource("2_a0on1")]
 layout_mode = 2
 
 [node name="InventoryBug" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2/ItemSlot8" unique_id=678719259 instance=ExtResource("3_8pb6k")]
+bug_id = 8

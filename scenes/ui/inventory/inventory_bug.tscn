@@ -12,4 +12,5 @@ animations = [{
 
 [node name="InventoryBug" type="AnimatedSprite2D" unique_id=1758601373]
 sprite_frames = SubResource("SpriteFrames_40lxw")
+offset = Vector2(16, 15)
 script = ExtResource("1_f7enk")
