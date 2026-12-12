@@ -46,7 +46,11 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		if current_bug_id == 2:
+			velocity -= get_gravity() * delta
+		else:
+			velocity += get_gravity() * delta
+	#-------------------EXTRA BUG SETTING
 	
 	if Input.is_action_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
