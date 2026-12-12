@@ -5,6 +5,7 @@ extends Area2D
 @export var angular_speed: float = 3.0 # Radians per second
 
 @export var item_data: ItemData
+@export var isGrounded: bool
 
 var center_position: Vector2
 var angle: float = 0.0
@@ -18,7 +19,7 @@ func _ready() -> void:
 	if item_data == null:
 		item_data = create_item()
 	
-	find_child("Halo").self_modulate = Color.from_hsv(item_data.bug_hue, 1.0, 1.0, 0.541)
+	find_child("Halo").self_modulate = item_data.bug_color
 
 
 func create_item() -> ItemData:
@@ -36,21 +37,29 @@ func create_item() -> ItemData:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	angle += angular_speed * delta
+	
+		angle += angular_speed * delta
+		var new_offset 
+		if not isGrounded:
+			new_offset = Vector2(
+				cos(angle) * radius_x,
+				sin(2.0 * angle) * radius_y
+			)
+		else:
+			new_offset = Vector2(
+				cos(angle) * radius_x,
+				0.0
+			)
 
-	var new_offset = Vector2(
-		cos(angle) * radius_x,
-		sin(2.0 * angle) * radius_y
-	)
+		if new_offset.x < orbit_offset.x:
+			find_child("AnimatedSprite2D").flip_h = true
+		else:
+			find_child("AnimatedSprite2D").flip_h = false
 
-	if new_offset.x < orbit_offset.x:
-		find_child("AnimatedSprite2D").flip_h = true
-	else:
-		find_child("AnimatedSprite2D").flip_h = false
+		orbit_offset = new_offset
 
-	orbit_offset = new_offset
-
-	position = center_position + orbit_offset
+		position = center_position + orbit_offset
+	
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
