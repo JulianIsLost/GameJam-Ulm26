@@ -1,11 +1,14 @@
 extends Node2D
 
+@export var bug_id = -1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	visible = false
+	InventoryManager.inventory_updated.connect(update_visibility)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func update_visibility():
+	var items = InventoryManager.collected_items
+	for i in items:
+		if i.id == bug_id:
+			visible = true

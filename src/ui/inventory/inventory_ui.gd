@@ -26,18 +26,7 @@ func close_menu() -> void:
 func refresh_slots() -> void:
 	var items: Array = InventoryManager.collected_items
 	
-	for i in items:
-		var bug: Sprite2D = items[i]
-		find.add_child(slot)
-	
-		if i < items.size():
-			var item: ItemData = items[i]
-			var is_equipped: bool = (InventoryManager.equipped_item == item)
-			slot.setup(item, is_equipped)
-			slot.slot_selected.connect(_on_item_selected)
-			
-		else:
-			slot.setup(null, false)
+
 	
 
 func _on_item_selected(item: ItemData) -> void:

@@ -2,5 +2,14 @@
 
 [ext_resource type="Script" uid="uid://xp4oaf1nyn8i" path="res://src/ui/inventory/inventory_bug.gd" id="1_f7enk"]
 
-[node name="InventoryBug" type="Node2D" unique_id=1209543580]
+[sub_resource type="SpriteFrames" id="SpriteFrames_40lxw"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="InventoryBug" type="AnimatedSprite2D" unique_id=1758601373]
+sprite_frames = SubResource("SpriteFrames_40lxw")
 script = ExtResource("1_f7enk")
