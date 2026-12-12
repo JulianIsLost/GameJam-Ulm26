@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 		
 	var direction = Input.get_axis("move_left", "move_right")
@@ -28,4 +28,4 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	player_position.emit(position.x, position.y, delta)
+	player_position.emit(position.x, position.y, direction, delta)
