@@ -36,7 +36,7 @@ position = Vector2(0, 450)
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_q32yx")]
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_lekuk")]
-position = Vector2(321, 230)
+position = Vector2(29, 277)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=296660006]
 position = Vector2(489, 80)

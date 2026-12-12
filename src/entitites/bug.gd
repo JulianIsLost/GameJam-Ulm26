@@ -16,17 +16,21 @@ func _ready() -> void:
 	angle = randf() * TAU
 	
 	if item_data == null:
-		item_data = _create_default_item()
+		item_data = create_item()
+	
+	find_child("Halo").self_modulate = Color.from_hsv(item_data.bug_hue, 1.0, 1.0, 0.541)
 
-func _create_default_item() -> ItemData:
+
+func create_item() -> ItemData:
 	var fallback := ItemData.new()
-	fallback.id = &"debug_item"
+	fallback.id = -1
 	fallback.display_name = "Test Item"
 	fallback.description = "Placeholder item for testing."
 	
 	var placeholder_icon := PlaceholderTexture2D.new()
 	placeholder_icon.size = Vector2(32, 32)
 	fallback.icon = placeholder_icon
+	fallback.bug_hue = 0.0
 	
 	return fallback
 
@@ -51,4 +55,6 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		InventoryManager.add_item(item_data)
+		InventoryManager.equip_item(item_data)
+		print(InventoryManager.equipped_item)
 		queue_free()

@@ -1,26 +1,60 @@
 extends CharacterBody2D
 
 @export_group("Movement")
-var speed = 300.0
-var jump_velocity = -550.0
-var air_strafe_speed = 10
+var base_speed = 300.0
+var base_jump_velocity = -550.0
+var base_air_strafe_speed = 10
+var base_accelleration = 10
+var direction = null
+var base_do_slide = false
+
+var speed = base_speed
+var jump_velocity = base_jump_velocity
+var air_strafe_speed = base_air_strafe_speed
+var accelleration = base_accelleration
+var do_slide = base_do_slide
 
 signal player_position(x_position, y_position)
 
 func _physics_process(delta: float) -> void:
+	#------------------ BUG SETTINGS
+	
+	var current_bug_id = null
+	if InventoryManager.equipped_item:
+		current_bug_id = InventoryManager.equipped_item.id
+	
+	if current_bug_id:
+		if current_bug_id == 1:
+			do_slide = true
+			accelleration = 0.5
+			speed = 600
+			air_strafe_speed = 0.5
+		else:
+			do_slide = base_do_slide
+			accelleration = base_accelleration
+			speed = base_speed
+			air_strafe_speed = base_air_strafe_speed
+	
+	
+	#------------------ END BUG SETTINGS
+	
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
 	if Input.is_action_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 		
-	var direction = Input.get_axis("move_left", "move_right")
+	if direction != Input.get_axis("move_left", "move_right") and not do_slide:
+		velocity.x = 0
+	direction = Input.get_axis("move_left", "move_right")
+	
 	if direction != 0.0 and is_on_floor():
-		velocity.x = direction * speed
+		velocity.x = velocity.x + (direction * speed - velocity.x) * accelleration * delta
 	elif direction != 0.0 and not is_on_floor():
 		velocity.x = velocity.x * (1 - delta * air_strafe_speed) + direction * speed * delta * air_strafe_speed
 	else:
-		if is_on_floor():
+		if is_on_floor() and not do_slide:
 			velocity.x = 0.0
 		else:
 			# raise multiplicative of delta to make stop faster
