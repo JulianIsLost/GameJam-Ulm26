@@ -25,7 +25,7 @@ texture = ExtResource("4_q5vrx")
 texture = ExtResource("5_lekuk")
 
 [node name="LevelPortal" parent="DerBaum/BaumStamm/Ast1" unique_id=375098935 instance=ExtResource("6_nygag")]
-position = Vector2(449, 276)
+position = Vector2(454, 259)
 lvl_id = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1026351927]

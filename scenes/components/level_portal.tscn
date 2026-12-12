@@ -1,10 +1,54 @@
 [gd_scene format=3 uid="uid://c1jotn88qhgog"]
 
 [ext_resource type="Script" uid="uid://cmyn2d2i52t38" path="res://src/components/level_portal.gd" id="1_8a2wt"]
-[ext_resource type="Texture2D" uid="uid://deicdxqdpfvhx" path="res://assets/level_hier.png" id="1_ubp0g"]
+[ext_resource type="Texture2D" uid="uid://g0w174fyj0j7" path="res://assets/visuals/woosh.png" id="2_8a2wt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqrbb"]
-size = Vector2(32, 32)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w41i6"]
+radius = 22.0
+height = 62.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8gsc"]
+atlas = ExtResource("2_8a2wt")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ar1cg"]
+atlas = ExtResource("2_8a2wt")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nglli"]
+atlas = ExtResource("2_8a2wt")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh4go"]
+atlas = ExtResource("2_8a2wt")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r0w4"]
+atlas = ExtResource("2_8a2wt")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_40lxw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8gsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ar1cg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nglli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh4go")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r0w4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
 
 [node name="LevelPortal" type="Node2D" unique_id=375098935]
 script = ExtResource("1_8a2wt")
@@ -13,10 +57,13 @@ script = ExtResource("1_8a2wt")
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=726859385]
-shape = SubResource("RectangleShape2D_mqrbb")
+position = Vector2(-3.305, 0)
+shape = SubResource("CapsuleShape2D_w41i6")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2067824201]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1342663831]
 texture_filter = 1
-texture = ExtResource("1_ubp0g")
+sprite_frames = SubResource("SpriteFrames_40lxw")
+autoplay = "default"
+frame_progress = 0.24157278
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

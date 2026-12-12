@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-@export_group("Movement")
 var base_speed = 300.0
 var base_jump_velocity = -550.0
 var base_air_strafe_speed = 10
@@ -14,29 +13,33 @@ var air_strafe_speed = base_air_strafe_speed
 var accelleration = base_accelleration
 var do_slide = base_do_slide
 
+@onready var animated_sprite = $AnimatedSprite2D
+var is_catching = false
+
 signal player_position(x_position, y_position)
 signal took_damage
 
+func _ready() -> void:
+	InventoryManager.item_equipped.connect(updateGravity)
+	animated_sprite.animation_finished.connect(_on_animation_finished)
+	animated_sprite.play("idle")
+	animated_sprite.flip_h = true
+
+func _on_animation_finished() -> void:
+	if animated_sprite.animation == "catch":
+		is_catching = false
+
 func _physics_process(delta: float) -> void:
 	#------------------ BUG SETTINGS
-	
 	var current_bug_id = null
 	if InventoryManager.equipped_item:
 		current_bug_id = InventoryManager.equipped_item.id
 	
-	if current_bug_id:
-		if current_bug_id == 1:
-			do_slide = true
-			accelleration = 0.5
-			speed = 600
-			air_strafe_speed = 0.5
-		else:
-			do_slide = base_do_slide
-			accelleration = base_accelleration
-			speed = base_speed
-			air_strafe_speed = base_air_strafe_speed
-	
-	
+	if current_bug_id == 1:
+		do_slide = true
+		accelleration = 0.5
+		speed = 600
+		air_strafe_speed = 0.5
 	else:
 		speed = base_speed
 		jump_velocity = base_jump_velocity
@@ -45,33 +48,28 @@ func _physics_process(delta: float) -> void:
 		do_slide = base_do_slide
 		
 	if Input.is_action_just_pressed("jump") and is_on_ceiling():
-		velocity.y = - jump_velocity
+		velocity.y = -jump_velocity
 	#------------------ END BUG SETTINGS
-	
-	
-	
+
 	if not is_on_floor():
 		if current_bug_id == 2:
 			velocity -= get_gravity() * delta
 		else:
 			velocity += get_gravity() * delta
-		#-------------------EXTRA BUG SETTING
 
+	if Input.is_action_pressed("jump") and is_on_floor():
+		velocity.y = jump_velocity
+			
+	if Input.is_action_just_pressed("interact") and not is_catching:
+		is_catching = true
 
-	if (Input.is_action_pressed("jump") and is_on_floor()):
-			velocity.y = jump_velocity
-		
-	#-------------------EXTRA BUG SETTING
-	
-	if position.y > 1500:
-		on_damage()
-		
-	if position.y < -2000:
+	if position.y > 1500 or position.y < -2000:
 		on_damage()
 
-	if direction != Input.get_axis("move_left", "move_right") and not do_slide and is_on_floor():
+	var input_dir = Input.get_axis("move_left", "move_right")
+	if direction != input_dir and not do_slide and is_on_floor():
 		velocity.x = 0
-	direction = Input.get_axis("move_left", "move_right")
+	direction = input_dir
 	
 	if direction != 0.0 and is_on_floor():
 		velocity.x = velocity.x + (direction * speed - velocity.x) * accelleration * delta
@@ -81,21 +79,49 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor() and not do_slide:
 			velocity.x = 0.0
 		elif not do_slide:
-			# raise multiplicative of delta to make stop faster
 			velocity.x = move_toward(velocity.x, 0.0, delta * 500)
 	
 	move_and_slide()
+	update_animations()
 	
 	player_position.emit(position.x, position.y, direction, delta)
+
+func update_animations() -> void:
+	# Always allow sprite flipping based on movement direction
+	if direction != 0.0:
+		animated_sprite.flip_h = direction > 0
+
+	# Priority 1: Catching
+	if is_catching:
+		# Offset 8px forward depending on facing direction (flip_h = true faces right in your setup)
+		animated_sprite.offset.x = 8.0 if animated_sprite.flip_h else -8.0
+		
+		if animated_sprite.animation != "catch":
+			animated_sprite.play("catch")
+		return
+	else:
+		# Reset offset back to center for all other animations
+		animated_sprite.offset.x = 0.0
+
+	# Priority 2: Airborne (Jumping / Falling)
+	if not is_on_floor():
+		if animated_sprite.animation != "jump":
+			animated_sprite.play("jump")
+		return
+
+	# Priority 3: Ground Movement
+	if abs(velocity.x) > 10.0:
+		if animated_sprite.animation != "walk":
+			animated_sprite.play("walk")
+	else:
+		if animated_sprite.animation != "idle":
+			animated_sprite.play("idle")
 	
 func updateGravity(item : ItemData):
 	print("step one")
 	if item.id == 2:
 			position.y -= 2
 			print("step three")
-
-func _ready():
-	InventoryManager.item_equipped.connect(updateGravity)
 
 func on_hazard(body: Node2D) -> void:
 	on_damage()
