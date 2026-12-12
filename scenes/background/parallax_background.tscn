@@ -30,7 +30,7 @@ offset_left = -480.0
 offset_top = 408.0
 offset_right = 480.0
 offset_bottom = 3408.0
-color = Color(0.14901961, 0.27058825, 0.16862746, 1)
+color = Color(0.27058825, 0.18431373, 0.12156863, 1)
 
 [node name="Sprite2D2" type="Sprite2D" parent="Midground" unique_id=1159336098]
 texture = ExtResource("2_ljpgv")
@@ -41,7 +41,7 @@ offset_left = 480.0
 offset_top = 408.0
 offset_right = 1440.0
 offset_bottom = 3408.0
-color = Color(0.14901961, 0.27058825, 0.16862746, 1)
+color = Color(0.27058825, 0.18431373, 0.12156863, 1)
 
 [node name="Forground" type="ParallaxLayer" parent="." unique_id=1195093380]
 motion_scale = Vector2(0.1, 0)
