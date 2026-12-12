@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://boi023exjduim"]
+
+[ext_resource type="Script" uid="uid://b3ifk2ef1yexs" path="res://scenes/components/level_done.gd" id="1_aeqx8"]
+[ext_resource type="Texture2D" uid="uid://deicdxqdpfvhx" path="res://assets/level_hier.png" id="1_yg2ne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aeqx8"]
+size = Vector2(32, 32)
+
+[node name="LevelDone" type="Node2D" unique_id=2071351351]
+script = ExtResource("1_aeqx8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=384092310]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=594793451]
+shape = SubResource("RectangleShape2D_aeqx8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=475773590]
+texture_filter = 1
+texture = ExtResource("1_yg2ne")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
