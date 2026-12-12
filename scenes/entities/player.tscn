@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ustxexmj32ca"]
 
 [ext_resource type="Script" uid="uid://207u3w4fnbve" path="res://src/entitites/player/player.gd" id="1_08t41"]
-[ext_resource type="Texture2D" uid="uid://l7dnxcyesw5s" path="res://assets/visuals/icon.svg" id="2_1ie0h"]
+[ext_resource type="Texture2D" uid="uid://c7whbba1ij7f4" path="res://assets/visuals/sprites/Käfer_grün_1.png" id="2_08t41"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4vejd"]
 size = Vector2(128, 128)
@@ -11,7 +11,9 @@ collision_mask = 6
 script = ExtResource("1_08t41")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1103971349]
+scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_4vejd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1243398227]
-texture = ExtResource("2_1ie0h")
+scale = Vector2(0.5, 2)
+texture = ExtResource("2_08t41")
