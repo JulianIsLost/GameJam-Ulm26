@@ -1,7 +1,7 @@
 extends Node2D
 
 var camera_speed_x = 1
-var camera_speed_y = 10
+var camera_speed_y = 100
 var x_offset = 250
 var y_offset = 150
 
@@ -44,9 +44,9 @@ func move_camera(x_position, y_position, direction, delta):
 		new_x = x_position + x_offset
 	
 	var lerp_x = position.x + (new_x - position.x) * delta * camera_speed_x
-	var lerp_y = position.y + (new_y - position.y) * delta * camera_speed_y
+	#var lerp_y = position.y + (new_y - position.y) * delta * camera_speed_y
 	
-	t = Transform2D(0,Vector2(lerp_x, lerp_y))
+	t = Transform2D(0,Vector2(lerp_x, new_y))
 	transform = t
 
 func on_damage():

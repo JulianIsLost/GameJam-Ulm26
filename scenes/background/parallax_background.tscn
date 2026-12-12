@@ -8,7 +8,8 @@
 follow_viewport_enabled = true
 
 [node name="Background" type="ParallaxLayer" parent="." unique_id=119597154]
-motion_scale = Vector2(0.01, 0.01)
+motion_scale = Vector2(0.005, -1)
+motion_offset = Vector2(0, 160)
 motion_mirroring = Vector2(1920, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1743775829]
