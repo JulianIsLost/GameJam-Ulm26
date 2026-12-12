@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://do13qin5m38mg"]
+
+[ext_resource type="Texture2D" uid="uid://bvwh2ks41ntro" path="res://assets/visuals/entities/sprites/Käfer_hellblau_2.png" id="1_66y6y"]
+[ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="1_qi535"]
+
+[resource]
+script = ExtResource("1_qi535")
+id = "0"
+display_name = "Rinkelflumpser"
+icon = ExtResource("1_66y6y")
+metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
