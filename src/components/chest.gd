@@ -4,7 +4,9 @@ extends Area2D
 var player_in_range: bool = false
 
 func _ready() -> void:
-	body_entered.connect(func(body): if body.is_in_group("player"): player_in_range = true)
+	body_entered.connect(func(body): 
+		if body.is_in_group("player"): 
+			player_in_range = true)
 	body_exited.connect(func(body):
 		if body.is_in_group("player"):
 			player_in_range = false
