@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://boi023exjduim"]
 
-[ext_resource type="Script" uid="uid://b3ifk2ef1yexs" path="res://scenes/components/level_done.gd" id="1_aeqx8"]
+[ext_resource type="Script" uid="uid://b3ifk2ef1yexs" path="res://src/components/level_done.gd" id="1_aeqx8"]
 [ext_resource type="Texture2D" uid="uid://deicdxqdpfvhx" path="res://assets/level_hier.png" id="1_yg2ne"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aeqx8"]

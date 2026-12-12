@@ -18,8 +18,13 @@ func _ready() -> void:
 	print(position.x)
 	player.player_position.connect(move_camera)
 	player.took_damage.connect(on_damage)
-
-
+	
+	print(get_tree().get_first_node_in_group("level"))
+	if get_tree().get_first_node_in_group("level"):
+		show_text()
+	else:
+		hide_text()
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -49,3 +54,12 @@ func on_damage():
 	print("auch")
 	await get_tree().create_timer(0.5).timeout
 	find_child("ColorRect").color = Color(1.0, 1.0, 1.0, 0.0)
+
+
+func show_text():
+	find_child("TextEdit").visible = true
+	print("show")
+
+func hide_text():
+	print("hidde")
+	find_child("TextEdit").visible = false
