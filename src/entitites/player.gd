@@ -15,6 +15,7 @@ var accelleration = base_accelleration
 var do_slide = base_do_slide
 
 signal player_position(x_position, y_position)
+signal took_damage
 
 func _physics_process(delta: float) -> void:
 	#------------------ BUG SETTINGS
@@ -85,3 +86,6 @@ func updateGravity():
 	
 func _ready():
 	InventoryManager.inventory_updated.connect(updateGravity)
+
+func _on_hazard_entered():
+	took_damage.emit()
