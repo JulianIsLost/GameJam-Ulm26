@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 		#-------------------EXTRA BUG SETTING
 
 
-	if Input.is_action_pressed("jump") and is_on_floor():
+	if (Input.is_action_pressed("jump") and is_on_floor()):
 			velocity.y = jump_velocity
 		
 	#-------------------EXTRA BUG SETTING
@@ -88,13 +88,14 @@ func _physics_process(delta: float) -> void:
 	
 	player_position.emit(position.x, position.y, direction, delta)
 	
-func updateGravity():
-	if InventoryManager.equipped_item:
-		if InventoryManager.equipped_item.id == 2:
-			null
+func updateGravity(item : ItemData):
+	print("step one")
+	if item.id == 2:
+			position.y -= 2
+			print("step three")
 
 func _ready():
-	InventoryManager.inventory_updated.connect(updateGravity)
+	InventoryManager.item_equipped.connect(updateGravity)
 
 func on_hazard(body: Node2D) -> void:
 	on_damage()
