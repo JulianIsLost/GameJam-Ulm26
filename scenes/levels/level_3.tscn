@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_frjko"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_f7rt6"]
 
-[node name="LvlTemplate" type="Node2D" unique_id=893933719]
+[node name="level_3" type="Node2D" unique_id=893933719]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2123959558]
 texture_filter = 1

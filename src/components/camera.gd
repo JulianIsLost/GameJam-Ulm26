@@ -45,9 +45,7 @@ func move_camera(x_position, y_position, direction, delta):
 	transform = t
 
 func on_damage():
-	find_child("CanvasModulate").color = dmg_color
-	await get_tree().create_timer(1.0).timeout
-	find_child("CanvasModulate").color = Color(1.0, 1.0, 1.0, 1.0)
-	
-	
-	
+	find_child("ColorRect").color = dmg_color
+	print("auch")
+	await get_tree().create_timer(0.5).timeout
+	find_child("ColorRect").color = Color(1.0, 1.0, 1.0, 0.0)

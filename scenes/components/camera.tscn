@@ -8,4 +8,12 @@ script = ExtResource("1_m2xr8")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=56244464]
 position_smoothing_speed = 1.905
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2083483267]
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=528727848]
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D/CanvasLayer" unique_id=1289474747]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)

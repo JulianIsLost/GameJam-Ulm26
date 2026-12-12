@@ -87,5 +87,8 @@ func updateGravity():
 func _ready():
 	InventoryManager.inventory_updated.connect(updateGravity)
 
-func _on_hazard_entered():
+
+func on_hazard(body: Node2D) -> void:
 	took_damage.emit()
+	await get_tree().create_timer(0.2).timeout
+	get_tree().call_deferred("change_scene_to_file","res://scenes/levels/"+str(get_parent().name)+".tscn")
