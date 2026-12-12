@@ -1,7 +1,7 @@
 extends Node2D
 
 var camera_speed = 5
-var x_offset = 300
+var x_offset = 200
 var y_offset = 150
 
 var new_x

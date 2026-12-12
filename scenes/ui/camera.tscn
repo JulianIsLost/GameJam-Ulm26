@@ -6,5 +6,7 @@
 script = ExtResource("1_m2xr8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=56244464]
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2083483267]
