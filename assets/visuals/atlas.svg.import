@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biv611eo12bly"
-path="res://.godot/imported/baum.png-a0c465968535d1769ba0652ba510fa07.ctex"
+uid="uid://ddcxaa1xpwbe7"
+path="res://.godot/imported/atlas.svg-e0c4bafb00dc4a68997a87f6c7149783.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/baum.png"
-dest_files=["res://.godot/imported/baum.png-a0c465968535d1769ba0652ba510fa07.ctex"]
+source_file="res://assets/visuals/atlas.svg"
+dest_files=["res://.godot/imported/atlas.svg-e0c4bafb00dc4a68997a87f6c7149783.ctex"]
 
 [params]
 
@@ -41,3 +41,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

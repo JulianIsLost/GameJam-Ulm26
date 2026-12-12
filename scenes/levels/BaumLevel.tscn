@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://c554uvcul0dv1"]
 
-[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_r7nl3"]
+[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_r7nl3"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_us566"]
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_q32yx"]
-[ext_resource type="Texture2D" uid="uid://biv611eo12bly" path="res://assets/baum.png" id="4_q5vrx"]
-[ext_resource type="Texture2D" uid="uid://bx0sjnsp805mi" path="res://assets/baumast1.png" id="5_lekuk"]
+[ext_resource type="Texture2D" uid="uid://biv611eo12bly" path="res://assets/visuals/baum.png" id="4_q5vrx"]
+[ext_resource type="Texture2D" uid="uid://bx0sjnsp805mi" path="res://assets/visuals/baumast1.png" id="5_lekuk"]
 [ext_resource type="PackedScene" uid="uid://c1jotn88qhgog" path="res://scenes/components/level_portal.tscn" id="6_nygag"]
 [ext_resource type="PackedScene" uid="uid://bdrh4kru5crn6" path="res://scenes/entities/rinkelflumpser.tscn" id="7_lekuk"]
 [ext_resource type="PackedScene" uid="uid://bhuv1i70lnhjn" path="res://scenes/components/chest.tscn" id="8_nygag"]

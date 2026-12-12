@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deicdxqdpfvhx"
-path="res://.godot/imported/level_hier.png-c751ba57eef0fb845a273a7b3285f346.ctex"
+uid="uid://biv611eo12bly"
+path="res://.godot/imported/baum.png-84b7d311c9a1afb0c6c4adceec359ebb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/level_hier.png"
-dest_files=["res://.godot/imported/level_hier.png-c751ba57eef0fb845a273a7b3285f346.ctex"]
+source_file="res://assets/visuals/baum.png"
+dest_files=["res://.godot/imported/baum.png-84b7d311c9a1afb0c6c4adceec359ebb.ctex"]
 
 [params]
 

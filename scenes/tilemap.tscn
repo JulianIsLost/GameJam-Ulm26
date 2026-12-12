@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://28cba14tiyvh"]
 
-[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_55lsm"]
+[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_55lsm"]
 
 [node name="Tilemap" type="Node2D" unique_id=1434122457]
 
