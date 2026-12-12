@@ -36,6 +36,12 @@ func _physics_process(delta: float) -> void:
 			air_strafe_speed = base_air_strafe_speed
 	
 	
+	else:
+		speed = base_speed
+		jump_velocity = base_jump_velocity
+		air_strafe_speed = base_air_strafe_speed
+		accelleration = base_accelleration
+		do_slide = base_do_slide
 	#------------------ END BUG SETTINGS
 	
 	
@@ -56,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if is_on_floor() and not do_slide:
 			velocity.x = 0.0
-		else:
+		elif not do_slide:
 			# raise multiplicative of delta to make stop faster
 			velocity.x = move_toward(velocity.x, 0.0, delta * 500)
 	
