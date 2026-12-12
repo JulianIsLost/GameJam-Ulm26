@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_f5jb5"]
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_frjko"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_f7rt6"]
+[ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_fmg3e"]
 
 [node name="level_3" type="Node2D" unique_id=893933719]
 
@@ -26,3 +27,6 @@ shadow_enabled = true
 
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_f7rt6")]
 position = Vector2(2015, 333)
+
+[node name="Background" parent="." unique_id=954888429 instance=ExtResource("5_fmg3e")]
+position = Vector2(630, 171)
