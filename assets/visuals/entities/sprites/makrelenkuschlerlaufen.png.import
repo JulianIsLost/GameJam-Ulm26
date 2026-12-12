@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3ycv6n2j0kxf"
-path="res://.godot/imported/Makrelenkuschler.png-63db656b9878577822244e438bfc1297.ctex"
+uid="uid://uoeb0nt2cn2p"
+path="res://.godot/imported/makrelenkuschlerlaufen.png-d102719cb5b7ae37b42de23aca150a5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Makrelenkuschler.png"
-dest_files=["res://.godot/imported/Makrelenkuschler.png-63db656b9878577822244e438bfc1297.ctex"]
+source_file="res://assets/visuals/entities/sprites/makrelenkuschlerlaufen.png"
+dest_files=["res://.godot/imported/makrelenkuschlerlaufen.png-d102719cb5b7ae37b42de23aca150a5b.ctex"]
 
 [params]
 
