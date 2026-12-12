@@ -26,9 +26,6 @@ func close_menu() -> void:
 func refresh_slots() -> void:
 	var items: Array = InventoryManager.collected_items
 	
-
-	
-
 func _on_item_selected(item: ItemData) -> void:
 	if item != null:
 		InventoryManager.equip_item(item)
