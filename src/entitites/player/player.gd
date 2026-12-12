@@ -2,7 +2,9 @@ extends CharacterBody2D
 
 @export_group("Movement")
 @export var speed = 300.0
-@export var jump_velocity = -400.0
+@export var jump_velocity = -550.0
+
+signal player_position(x_position, y_position)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -22,3 +24,5 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, delta * 500)
 	
 	move_and_slide()
+	
+	player_position.emit(position.x, position.y, delta)

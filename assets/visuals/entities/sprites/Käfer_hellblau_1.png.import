@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ced1edp30hxlg"
-path="res://.godot/imported/Marienkäfer_1.png-d531aaec766d4c887a0844d458dc42e3.ctex"
+uid="uid://ctm2rla1l74cj"
+path="res://.godot/imported/Käfer_hellblau_1.png-a4385e37ecae804f9fbd2829293bbf2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/visuals/sprites/Marienkäfer_1.png"
-dest_files=["res://.godot/imported/Marienkäfer_1.png-d531aaec766d4c887a0844d458dc42e3.ctex"]
+source_file="res://assets/visuals/entities/sprites/Käfer_hellblau_1.png"
+dest_files=["res://.godot/imported/Käfer_hellblau_1.png-a4385e37ecae804f9fbd2829293bbf2d.ctex"]
 
 [params]
 

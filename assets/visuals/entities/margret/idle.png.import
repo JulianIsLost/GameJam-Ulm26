@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1n8msj61gwhd"
-path="res://.godot/imported/Marienkäfer_2.png-1f8de342e502fce698fe3c5eb8e6e959.ctex"
+uid="uid://vany3undd8r7"
+path="res://.godot/imported/idle.png-15743a346a72c40a5cc478267038acb8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/visuals/sprites/Marienkäfer_2.png"
-dest_files=["res://.godot/imported/Marienkäfer_2.png-1f8de342e502fce698fe3c5eb8e6e959.ctex"]
+source_file="res://assets/visuals/entities/margret/idle.png"
+dest_files=["res://.godot/imported/idle.png-15743a346a72c40a5cc478267038acb8.ctex"]
 
 [params]
 

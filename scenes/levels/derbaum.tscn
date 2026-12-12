@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_r7nl3"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_us566"]
+[ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/ui/camera.tscn" id="3_q32yx"]
 
 [node name="DerBaum" type="Node2D" unique_id=1845884185]
 
@@ -11,3 +12,5 @@ tile_map_data = PackedByteArray("AABaABQAAQAEAAEAAABaABMAAQAJAAEAAABaABIAAQAEAAM
 tile_set = ExtResource("1_r7nl3")
 
 [node name="Player" parent="." unique_id=1573041837 instance=ExtResource("2_us566")]
+
+[node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_q32yx")]

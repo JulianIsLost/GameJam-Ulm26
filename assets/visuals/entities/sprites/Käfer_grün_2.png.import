@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctm2rla1l74cj"
-path="res://.godot/imported/Käfer_hellblau_1.png-197ece4ad7396243994a7423db9ee1ab.ctex"
+uid="uid://cv0x4x41pf6x2"
+path="res://.godot/imported/Käfer_grün_2.png-68dca43042385ec3837b94f1cf311255.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/visuals/sprites/Käfer_hellblau_1.png"
-dest_files=["res://.godot/imported/Käfer_hellblau_1.png-197ece4ad7396243994a7423db9ee1ab.ctex"]
+source_file="res://assets/visuals/entities/sprites/Käfer_grün_2.png"
+dest_files=["res://.godot/imported/Käfer_grün_2.png-68dca43042385ec3837b94f1cf311255.ctex"]
 
 [params]
 

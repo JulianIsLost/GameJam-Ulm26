@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csxj1brcawlse"
-path="res://.godot/imported/margret.png-e6e40c308f76daf1d3857a62b3acbb0d.ctex"
+uid="uid://c7whbba1ij7f4"
+path="res://.godot/imported/Käfer_grün_1.png-1681a7945c8793ffc3c84d08797600c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/visuals/sprites/margret.png"
-dest_files=["res://.godot/imported/margret.png-e6e40c308f76daf1d3857a62b3acbb0d.ctex"]
+source_file="res://assets/visuals/entities/sprites/Käfer_grün_1.png"
+dest_files=["res://.godot/imported/Käfer_grün_1.png-1681a7945c8793ffc3c84d08797600c3.ctex"]
 
 [params]
 
