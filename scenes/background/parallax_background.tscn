@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://sbkrposu4n28"]
+
+[ext_resource type="Texture2D" uid="uid://do21s61mpyk06" path="res://assets/visuals/background/background.png" id="1_r7lvs"]
+[ext_resource type="Texture2D" uid="uid://byaj6h4pm648b" path="res://assets/visuals/background/midground.png" id="2_ljpgv"]
+[ext_resource type="Texture2D" uid="uid://0djhyt05bv16" path="res://assets/visuals/background/foreground.png" id="3_bpahb"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" unique_id=551274921]
+follow_viewport_enabled = true
+
+[node name="Background" type="ParallaxLayer" parent="." unique_id=119597154]
+motion_scale = Vector2(0.01, 0)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1743775829]
+texture = ExtResource("1_r7lvs")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=2035033976]
+texture = ExtResource("1_r7lvs")
+offset = Vector2(960, 0)
+
+[node name="Midground" type="ParallaxLayer" parent="." unique_id=623342011]
+motion_scale = Vector2(0.05, 0)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Midground" unique_id=271438105]
+texture = ExtResource("2_ljpgv")
+
+[node name="ColorRect" type="ColorRect" parent="Midground/Sprite2D" unique_id=1829250236]
+offset_left = -480.0
+offset_top = 408.0
+offset_right = 480.0
+offset_bottom = 3408.0
+color = Color(0.14901961, 0.27058825, 0.16862746, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Midground" unique_id=1159336098]
+texture = ExtResource("2_ljpgv")
+offset = Vector2(960, 0)
+
+[node name="ColorRect" type="ColorRect" parent="Midground/Sprite2D2" unique_id=1253942117]
+offset_left = 480.0
+offset_top = 408.0
+offset_right = 1440.0
+offset_bottom = 3408.0
+color = Color(0.14901961, 0.27058825, 0.16862746, 1)
+
+[node name="Forground" type="ParallaxLayer" parent="." unique_id=1195093380]
+motion_scale = Vector2(0.2, 0)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Forground" unique_id=1884799302]
+texture = ExtResource("3_bpahb")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Forground" unique_id=86562619]
+texture = ExtResource("3_bpahb")
+offset = Vector2(960, 0)
