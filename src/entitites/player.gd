@@ -59,6 +59,10 @@ func _physics_process(delta: float) -> void:
 		
 		
 	#-------------------EXTRA BUG SETTING
+	
+	if position.y > 1500:
+		on_damage()
+	
 	if direction != Input.get_axis("move_left", "move_right") and not do_slide:
 		velocity.x = 0
 	direction = Input.get_axis("move_left", "move_right")
@@ -89,6 +93,9 @@ func _ready():
 
 
 func on_hazard(body: Node2D) -> void:
+	on_damage()
+
+func on_damage():
 	took_damage.emit()
 	await get_tree().create_timer(0.2).timeout
 	get_tree().call_deferred("change_scene_to_file","res://scenes/levels/"+str(get_parent().name)+".tscn")
