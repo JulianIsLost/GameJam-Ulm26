@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_fmg3e"]
 [ext_resource type="PackedScene" uid="uid://cuol2c68qa15k" path="res://scenes/entities/Delucia.tscn" id="6_ftfob"]
 
-[node name="level_3" type="Node2D" unique_id=893933719]
+[node name="level_3" type="Node2D" unique_id=893933719 groups=["level"]]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2123959558]
 texture_filter = 1
