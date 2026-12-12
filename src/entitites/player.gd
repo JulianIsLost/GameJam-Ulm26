@@ -43,7 +43,11 @@ func _physics_process(delta: float) -> void:
 		air_strafe_speed = base_air_strafe_speed
 		accelleration = base_accelleration
 		do_slide = base_do_slide
+		
+	if Input.is_action_just_pressed("jump") and is_on_ceiling():
+		velocity.y = - jump_velocity
 	#------------------ END BUG SETTINGS
+	
 	
 	
 	if not is_on_floor():
@@ -52,13 +56,11 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity += get_gravity() * delta
 	
+		#-------------------EXTRA BUG SETTING
 	
 	if Input.is_action_pressed("jump") and is_on_floor():
 			velocity.y = jump_velocity
 		
-		
-		
-	#-------------------EXTRA BUG SETTING
 	if direction != Input.get_axis("move_left", "move_right") and not do_slide:
 		velocity.x = 0
 	direction = Input.get_axis("move_left", "move_right")
@@ -81,8 +83,8 @@ func _physics_process(delta: float) -> void:
 func updateGravity():
 	if InventoryManager.equipped_item:
 		if InventoryManager.equipped_item.id == 2:
-			jump_velocity = - jump_velocity
-			velocity.x = 1
+			null
+			
 	
 func _ready():
 	InventoryManager.inventory_updated.connect(updateGravity)
