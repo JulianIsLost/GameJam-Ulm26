@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 @export_group("Movement")
-@export var speed = 300.0
-@export var jump_velocity = -550.0
+var speed = 300.0
+var jump_velocity = -550.0
 
 signal player_position(x_position, y_position)
 
