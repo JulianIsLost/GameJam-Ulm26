@@ -55,14 +55,11 @@ func _physics_process(delta: float) -> void:
 			velocity -= get_gravity() * delta
 		else:
 			velocity += get_gravity() * delta
-	
 		#-------------------EXTRA BUG SETTING
-	
+
+
 	if Input.is_action_pressed("jump") and is_on_floor():
 			velocity.y = jump_velocity
-		
-
-		
 		
 	#-------------------EXTRA BUG SETTING
 	
@@ -71,7 +68,6 @@ func _physics_process(delta: float) -> void:
 		
 	if position.y < -2000:
 		on_damage()
-	
 
 	if direction != Input.get_axis("move_left", "move_right") and not do_slide:
 		velocity.x = 0
@@ -96,20 +92,18 @@ func updateGravity():
 	if InventoryManager.equipped_item:
 		if InventoryManager.equipped_item.id == 2:
 			null
-			
-	
+
 func _ready():
 	InventoryManager.inventory_updated.connect(updateGravity)
-
 
 func on_hazard(body: Node2D) -> void:
 	on_damage()
 
 func on_damage():
 	took_damage.emit()
+	InventoryManager.equipped_item = null
 	await get_tree().create_timer(0.2).timeout
 	get_tree().call_deferred("change_scene_to_file","res://scenes/levels/"+str(get_parent().name)+".tscn")
-
 
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
