@@ -109,3 +109,8 @@ func on_damage():
 	took_damage.emit()
 	await get_tree().create_timer(0.2).timeout
 	get_tree().call_deferred("change_scene_to_file","res://scenes/levels/"+str(get_parent().name)+".tscn")
+
+
+func _input(event):
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().call_deferred("change_scene_to_file","res://scenes/levels/BaumLevel.tscn")
