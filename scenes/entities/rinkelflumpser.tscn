@@ -1,30 +1,27 @@
-[gd_scene format=3 uid="uid://cjhxq340g312f"]
+[gd_scene format=3 uid="uid://bdrh4kru5crn6"]
 
-[ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_dmxo7"]
-[ext_resource type="Texture2D" uid="uid://cmum53mr18vub" path="res://assets/visuals/sprites/Marienkäfer_2-Sheet.png" id="2_o6tdt"]
+[ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_02act"]
+[ext_resource type="Texture2D" uid="uid://bvwh2ks41ntro" path="res://assets/visuals/entities/sprites/Käfer_hellblau_2.png" id="2_1txbr"]
+[ext_resource type="Resource" uid="uid://do13qin5m38mg" path="res://scenes/entities/bluebug.tres" id="2_1640v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]
 radius = 12.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i845i"]
-atlas = ExtResource("2_o6tdt")
+atlas = ExtResource("2_1txbr")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tbhu3"]
-atlas = ExtResource("2_o6tdt")
+atlas = ExtResource("2_1txbr")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_djgmk"]
-atlas = ExtResource("2_o6tdt")
+atlas = ExtResource("2_1txbr")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tp0jx"]
-atlas = ExtResource("2_o6tdt")
+atlas = ExtResource("2_1txbr")
 region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sl8qr"]
-atlas = ExtResource("2_o6tdt")
-region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k4g7m"]
 animations = [{
@@ -40,18 +37,16 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tp0jx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sl8qr")
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 15.0
 }]
 
 [node name="Bug" type="Area2D" unique_id=1353190455]
 collision_layer = 16
-script = ExtResource("1_dmxo7")
+script = ExtResource("1_02act")
+item_data = ExtResource("2_1640v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2144300137]
 shape = SubResource("CircleShape2D_djgmk")
@@ -61,5 +56,6 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_k4g7m")
 animation = &"walk"
 autoplay = "walk"
+frame_progress = 0.9662865
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

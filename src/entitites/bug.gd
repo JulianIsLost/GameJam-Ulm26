@@ -8,6 +8,7 @@ extends Area2D
 
 var center_position: Vector2
 var angle: float = 0.0
+var orbit_offset = Vector2(0,0)
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,10 +34,17 @@ func _create_default_item() -> ItemData:
 func _physics_process(delta: float) -> void:
 	angle += angular_speed * delta
 
-	var orbit_offset := Vector2(
+	var new_offset = Vector2(
 		cos(angle) * radius_x,
 		sin(2.0 * angle) * radius_y
 	)
+
+	if new_offset.x < orbit_offset.x:
+		find_child("AnimatedSprite2D").flip_h = true
+	else:
+		find_child("AnimatedSprite2D").flip_h = false
+
+	orbit_offset = new_offset
 
 	position = center_position + orbit_offset
 
