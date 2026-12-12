@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c554uvcul0dv1"]
+
+[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_r7nl3"]
+
+[node name="DerBaum" type="Node2D" unique_id=1845884185]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1026351927]
+texture_filter = 1
+tile_set = ExtResource("1_r7nl3")
