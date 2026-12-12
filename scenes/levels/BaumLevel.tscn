@@ -37,6 +37,7 @@ tile_set = ExtResource("1_r7nl3")
 position = Vector2(0, 450)
 
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_q32yx")]
+position = Vector2(132, 363)
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_lekuk")]
 position = Vector2(29, 277)
