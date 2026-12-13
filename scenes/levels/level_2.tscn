@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dr4mnwtu72ep8"]
 
 [ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_fiq81"]
+[ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="1_ibugp"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_l37oo"]
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_qpwj6"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_ibugp"]
@@ -8,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_qpwj6"]
 
 [node name="level_2" type="Node2D" unique_id=893933719 groups=["level"]]
+
+[node name="DirectionalLight2D2" parent="." unique_id=930675419 instance=ExtResource("1_ibugp")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2123959558]
 texture_filter = 1
