@@ -44,7 +44,8 @@ position = Vector2(-225, 296)
 position = Vector2(-26, 161)
 
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_ibugp")]
-position = Vector2(1770, 518)
+position = Vector2(1766, 516)
+scale = Vector2(-1, 1)
 
 [node name="Background" parent="." unique_id=954888429 instance=ExtResource("5_qpwj6")]
 position = Vector2(948, 271)
