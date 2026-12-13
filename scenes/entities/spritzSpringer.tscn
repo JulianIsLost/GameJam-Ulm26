@@ -52,7 +52,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_k054n")
 }],
 "loop": 1,
-"name": &"walk",
+"name": &"default",
 "speed": 5.0
 }]
 
