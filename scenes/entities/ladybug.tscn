@@ -44,7 +44,7 @@ animations = [{
 
 [sub_resource type="Resource" id="Resource_spkvh"]
 script = ExtResource("2_spkvh")
-display_name = "ladybug"
+display_name = "Rinkelflumpser"
 sprite_frames = SubResource("SpriteFrames_qb768")
 bug_color = Color(1, 0, 0, 1)
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
