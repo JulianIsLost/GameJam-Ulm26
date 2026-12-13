@@ -127,7 +127,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"catch",
-"speed": 5.0
+"speed": 15.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -218,5 +218,15 @@ collision_mask = 32
 position = Vector2(4, 1.5)
 shape = SubResource("RectangleShape2D_42nxq")
 
+[node name="Area2DWater" type="Area2D" parent="." unique_id=755788141]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DWater" unique_id=1715374646]
+position = Vector2(4, 1.5)
+shape = SubResource("RectangleShape2D_42nxq")
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="on_hazard"]
+[connection signal="body_entered" from="Area2DWater" to="." method="on_water"]
+[connection signal="body_exited" from="Area2DWater" to="." method="on_water_exit"]

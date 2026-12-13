@@ -6,6 +6,7 @@
 script = ExtResource("1_m2xr8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=56244464]
+ignore_rotation = false
 position_smoothing_enabled = true
 position_smoothing_speed = 15.0
 
@@ -21,8 +22,8 @@ grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
 [node name="TextEdit" type="TextEdit" parent="Camera2D/CanvasLayer" unique_id=1433524355]
-offset_left = 871.0
+offset_left = 678.0
 offset_top = 1.0
-offset_right = 959.0
+offset_right = 766.0
 offset_bottom = 39.0
 text = "Esc to Exit"
