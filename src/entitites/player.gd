@@ -12,6 +12,7 @@ var jump_velocity = base_jump_velocity
 var air_strafe_speed = base_air_strafe_speed
 var accelleration = base_accelleration
 var do_slide = base_do_slide
+var in_water = false
 
 @onready var animated_sprite = $AnimatedSprite2D
 var is_catching = false
@@ -30,6 +31,12 @@ func _on_animation_finished() -> void:
 		is_catching = false
 
 func _physics_process(delta: float) -> void:
+	if (in_water):
+		if (velocity.y > 60):
+			velocity.y = 60
+		if (velocity.abs().x > 60):
+			velocity.x = velocity.x/velocity.abs().x * 60
+		
 	#------------------ BUG SETTINGS
 	var current_bug_id = null
 	if InventoryManager.equipped_item:
@@ -135,3 +142,12 @@ func on_damage():
 func _input(event):
 	if event.is_action_pressed("ui_cancel"):
 		get_tree().call_deferred("change_scene_to_file","res://scenes/levels/BaumLevel.tscn")
+
+
+func on_water(body: Node2D) -> void:
+	in_water= true
+	
+
+
+func on_water_exit(body: Node2D) -> void:
+	in_water = false
