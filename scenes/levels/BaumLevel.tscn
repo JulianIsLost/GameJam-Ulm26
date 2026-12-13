@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bq20gusq0sxtw" path="res://scenes/entities/ladybug.tscn" id="11_w41i6"]
 [ext_resource type="PackedScene" uid="uid://bdrh4kru5crn6" path="res://scenes/entities/rinkelflumpser.tscn" id="12_fkkkh"]
 [ext_resource type="PackedScene" uid="uid://cuol2c68qa15k" path="res://scenes/entities/Delucia.tscn" id="12_qgi0u"]
+[ext_resource type="PackedScene" uid="uid://c1kf70bftlr28" path="res://scenes/entities/Delucia2.tscn" id="22_myatb"]
 
 [node name="BaumLevel" type="Node2D" unique_id=1845884185]
 
@@ -153,3 +154,7 @@ position = Vector2(-642, 146)
 [node name="Bug5" parent="BugManager" unique_id=1498251261 instance=ExtResource("12_qgi0u")]
 position = Vector2(91, -232)
 speed = 2.0
+
+[node name="Bug6" parent="BugManager" unique_id=500496664 instance=ExtResource("22_myatb")]
+position = Vector2(419, 311)
+isGrounded = false
