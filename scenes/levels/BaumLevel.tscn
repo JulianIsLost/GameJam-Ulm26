@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bq20gusq0sxtw" path="res://scenes/entities/ladybug.tscn" id="11_w41i6"]
 [ext_resource type="PackedScene" uid="uid://bdrh4kru5crn6" path="res://scenes/entities/rinkelflumpser.tscn" id="12_fkkkh"]
 [ext_resource type="PackedScene" uid="uid://cuol2c68qa15k" path="res://scenes/entities/Delucia.tscn" id="12_qgi0u"]
+[ext_resource type="PackedScene" uid="uid://dfplty2spv6yi" path="res://scenes/entities/ameise.tscn" id="14_bdlgv"]
 [ext_resource type="PackedScene" uid="uid://4vbpqf1lxao3" path="res://scenes/entities/schwupsiWanze.tscn" id="14_madtq"]
 [ext_resource type="PackedScene" uid="uid://6enqx5k5kkri" path="res://scenes/entities/spritzSpringer.tscn" id="16_avpwv"]
 [ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="22_0ird4"]
@@ -198,7 +199,36 @@ tile_set = ExtResource("1_r7nl3")
 [node name="BugManager" type="Node2D" parent="." unique_id=1571519990]
 script = ExtResource("11_qgi0u")
 
-[node name="Bug36" parent="BugManager" unique_id=1353190455 instance=ExtResource("12_qgi0u")]
+[node name="Bug37" parent="BugManager" unique_id=1353190455 instance=ExtResource("14_bdlgv")]
+position = Vector2(125, -263)
+isGrounded = true
+max_distance = 2
+
+[node name="Bug40" parent="BugManager" unique_id=688805089 instance=ExtResource("14_bdlgv")]
+position = Vector2(321, 372)
+isGrounded = true
+
+[node name="Bug42" parent="BugManager" unique_id=28570703 instance=ExtResource("14_bdlgv")]
+position = Vector2(177, 81)
+isGrounded = true
+
+[node name="Bug41" parent="BugManager" unique_id=322958100 instance=ExtResource("14_bdlgv")]
+position = Vector2(-23, -690)
+rotation = -1.5707964
+isGrounded = true
+swap_axes = true
+max_distance = 2
+speed = 0.5
+
+[node name="Bug39" parent="BugManager" unique_id=273266437 instance=ExtResource("14_bdlgv")]
+position = Vector2(240, -1582)
+isGrounded = true
+
+[node name="Bug38" parent="BugManager" unique_id=1362218935 instance=ExtResource("14_bdlgv")]
+position = Vector2(-152, -323)
+isGrounded = true
+
+[node name="Bug36" parent="BugManager" unique_id=2138686586 instance=ExtResource("12_qgi0u")]
 position = Vector2(-5, -1369)
 max_distance = 8
 speed = 8.0
