@@ -127,4 +127,6 @@ animation = &"walk"
 autoplay = "walk"
 frame_progress = 0.591503
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=621815069]
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
