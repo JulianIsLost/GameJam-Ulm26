@@ -26,13 +26,21 @@ func _ready() -> void:
 	InventoryManager.item_equipped.connect(updateGravity)
 	animated_sprite.animation_finished.connect(_on_animation_finished)
 	animated_sprite.play("idle")
-	animated_sprite.flip_h = true
+	
+	var lvl_id
+	if get_tree().get_first_node_in_group("level") != null:
+		lvl_id = int(str(get_tree().get_first_node_in_group("level").name)[-1])
+	if lvl_id != 5:
+		animated_sprite.flip_h = true
+
 	
 func _on_animation_finished() -> void:
 	if animated_sprite.animation == "catch":
 		is_catching = false
 		get_child(4).get_child(0).disabled = true
-		animated_sprite.offset.x = 8.0
+		print(direction)
+		if direction != 0:
+			animated_sprite.offset.x = 8.0
 
 func _physics_process(delta: float) -> void:
 	if (in_water):
@@ -87,12 +95,6 @@ func _physics_process(delta: float) -> void:
 	
 	if current_bug_id != 5 and is_mudded:
 		is_mudded = false
-		var lvl_id = int(str(get_tree().get_first_node_in_group("level").name)[-1])
-		if lvl_id == 5:
-			print(get_tree())
-			print(get_tree().root.get_children()[-1].get_children()[-1].get_children()[0])
-			var rect = get_tree().root.get_children()[-1].get_children()[-1].get_children()[0]
-			rect.clear_mud()
 	#------------------ END BUG SETTINGS
 
 	if not is_on_floor():
