@@ -29,5 +29,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="BugIcon" type="AnimatedSprite2D" parent="." unique_id=1401058708]
+scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_1y2um")
-offset = Vector2(16, 15)
+offset = Vector2(20, 21)
