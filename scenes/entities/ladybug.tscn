@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_40ud4"]
 [ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="2_spkvh"]
 [ext_resource type="Texture2D" uid="uid://ced1edp30hxlg" path="res://assets/visuals/entities/sprites/Marienkäfer_1.png" id="3_spkvh"]
+[ext_resource type="Shader" uid="uid://d08ab3b3irl7w" path="res://shaders/dissapear.gdshader" id="4_qb768"]
 [ext_resource type="Texture2D" uid="uid://1n8msj61gwhd" path="res://assets/visuals/entities/sprites/Marienkäfer_2.png" id="4_spkvh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qb768"]
@@ -53,6 +54,12 @@ radius = 12.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m2xr8"]
 load_path = "res://.godot/imported/bugcolor.png-522603d00beff9f267871a98c363ada9.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6jp82"]
+resource_local_to_scene = true
+shader = ExtResource("4_qb768")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rjmob"]
 atlas = ExtResource("4_spkvh")
@@ -111,6 +118,7 @@ texture = SubResource("CompressedTexture2D_m2xr8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=916624036]
 texture_filter = 1
+material = SubResource("ShaderMaterial_6jp82")
 sprite_frames = SubResource("SpriteFrames_k4g7m")
 animation = &"walk"
 autoplay = "walk"

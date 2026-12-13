@@ -3,12 +3,19 @@
 [ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_02act"]
 [ext_resource type="Texture2D" uid="uid://bvwh2ks41ntro" path="res://assets/visuals/entities/sprites/Käfer_hellblau_2.png" id="2_1txbr"]
 [ext_resource type="Resource" uid="uid://do13qin5m38mg" path="res://scenes/entities/bluebug.tres" id="2_1640v"]
+[ext_resource type="Shader" uid="uid://d08ab3b3irl7w" path="res://shaders/dissapear.gdshader" id="3_1640v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]
 radius = 12.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1txbr"]
 load_path = "res://.godot/imported/bugcolor.png-522603d00beff9f267871a98c363ada9.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w41i6"]
+resource_local_to_scene = true
+shader = ExtResource("3_1640v")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i845i"]
 atlas = ExtResource("2_1txbr")
@@ -60,6 +67,7 @@ texture = SubResource("CompressedTexture2D_1txbr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=916624036]
 texture_filter = 1
+material = SubResource("ShaderMaterial_w41i6")
 sprite_frames = SubResource("SpriteFrames_k4g7m")
 animation = &"walk"
 autoplay = "walk"
