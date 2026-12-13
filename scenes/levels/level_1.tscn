@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_glw47"]
 [ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="6_4wsov"]
 [ext_resource type="PackedScene" uid="uid://6enqx5k5kkri" path="res://scenes/entities/spritzSpringer.tscn" id="7_5vn0v"]
+[ext_resource type="Texture2D" uid="uid://slipmy4kh2oi" path="res://assets/visuals/lantern.png" id="8_s8va5"]
 
 [node name="level_1" type="Node2D" unique_id=893933719 groups=["level"]]
 
@@ -29,3 +30,7 @@ position = Vector2(326, -123)
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_5vn0v")]
 position = Vector2(-248, 151)
+
+[node name="Lantern" type="Sprite2D" parent="." unique_id=1997404235]
+position = Vector2(128, 433)
+texture = ExtResource("8_s8va5")

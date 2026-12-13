@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dr4mnwtu72ep8"]
+[gd_scene format=4 uid="uid://blku4v3t7mxd7"]
 
 [ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_t275y"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_f5jb5"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_fmg3e"]
 [ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="7_fkk1g"]
 [ext_resource type="PackedScene" uid="uid://4vbpqf1lxao3" path="res://scenes/entities/schwupsiWanze.tscn" id="7_ugcn1"]
+[ext_resource type="Texture2D" uid="uid://slipmy4kh2oi" path="res://assets/visuals/lantern.png" id="8_ugcn1"]
 
 [node name="level_3" type="Node2D" unique_id=893933719 groups=["level"]]
 
@@ -32,3 +33,7 @@ position = Vector2(2250, 1045)
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_ugcn1")]
 position = Vector2(2200, 917)
+
+[node name="Lantern" type="Sprite2D" parent="." unique_id=868772519]
+position = Vector2(108, 305)
+texture = ExtResource("8_ugcn1")

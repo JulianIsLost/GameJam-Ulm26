@@ -21,7 +21,90 @@
 [ext_resource type="PackedScene" uid="uid://bq20gusq0sxtw" path="res://scenes/entities/ladybug.tscn" id="11_w41i6"]
 [ext_resource type="PackedScene" uid="uid://bdrh4kru5crn6" path="res://scenes/entities/rinkelflumpser.tscn" id="12_fkkkh"]
 [ext_resource type="PackedScene" uid="uid://cuol2c68qa15k" path="res://scenes/entities/Delucia.tscn" id="12_qgi0u"]
+[ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="22_0ird4"]
 [ext_resource type="PackedScene" uid="uid://c1kf70bftlr28" path="res://scenes/entities/Delucia2.tscn" id="22_myatb"]
+[ext_resource type="Texture2D" uid="uid://uoeb0nt2cn2p" path="res://assets/visuals/entities/sprites/makrelenkuschlerlaufen.png" id="23_guqft"]
+[ext_resource type="Texture2D" uid="uid://cnvntb6o3c7hh" path="res://assets/visuals/entities/sprites/flying_busy-peeper.png" id="25_guqft"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kp1vf"]
+atlas = ExtResource("23_guqft")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0b4s"]
+atlas = ExtResource("23_guqft")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_madtq"]
+atlas = ExtResource("23_guqft")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qsp8v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kp1vf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0b4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_madtq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_8qukl"]
+script = ExtResource("22_0ird4")
+id = 2
+display_name = "delucia1"
+sprite_frames = SubResource("SpriteFrames_qsp8v")
+metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avpwv"]
+atlas = ExtResource("25_guqft")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdlgv"]
+atlas = ExtResource("25_guqft")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dmy6"]
+atlas = ExtResource("25_guqft")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uy5ms"]
+atlas = ExtResource("25_guqft")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_muxbv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avpwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdlgv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dmy6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uy5ms")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_66y6y"]
+script = ExtResource("22_0ird4")
+id = 2
+display_name = "delucia2"
+sprite_frames = SubResource("SpriteFrames_muxbv")
+bug_color = Color(0.7256289, 0.05418302, 0.5556463, 1)
+metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
 
 [node name="BaumLevel" type="Node2D" unique_id=1845884185]
 
@@ -153,8 +236,10 @@ position = Vector2(-642, 146)
 
 [node name="Bug5" parent="BugManager" unique_id=1498251261 instance=ExtResource("12_qgi0u")]
 position = Vector2(91, -232)
+item_data = SubResource("Resource_8qukl")
 speed = 2.0
 
 [node name="Bug6" parent="BugManager" unique_id=500496664 instance=ExtResource("22_myatb")]
 position = Vector2(419, 311)
+item_data = SubResource("Resource_66y6y")
 isGrounded = false

@@ -55,7 +55,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_q6can")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walk",
 "speed": 12.0
 }]
 
@@ -77,7 +77,7 @@ texture = SubResource("CompressedTexture2D_m2xr8")
 texture_filter = 1
 material = SubResource("ShaderMaterial_k6tgf")
 sprite_frames = SubResource("SpriteFrames_adqx1")
-autoplay = "default"
-frame_progress = 0.7586124
+animation = &"walk"
+autoplay = "walk"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

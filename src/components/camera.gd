@@ -16,15 +16,12 @@ func _init() -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var player = get_tree().get_nodes_in_group("player")[0]
-	print(position.x)
 	transform = Transform2D(0, Vector2(player.position.x + x_offset, player.position.y - y_offset))
-	print(position.x)
 	player.player_position.connect(move_camera)
 	player.took_damage.connect(on_damage)
 	
 	InventoryManager.item_equipped.connect(new_bug)
 	
-	print(get_tree().get_first_node_in_group("level"))
 	if get_tree().get_first_node_in_group("level") and get_tree().get_first_node_in_group("level").name != "level_0":
 		show_text()
 	else:
@@ -34,7 +31,6 @@ func _process(delta):
 	if wonky_mode:
 		total_time += delta
 		rotation = sin(total_time) / 1.5
-		print(rotation)
 		var tween := create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 		tween.tween_property(find_child("Camera2D"), "zoom", Vector2(0.7, 0.7), 2.0)
