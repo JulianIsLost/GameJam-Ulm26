@@ -14,11 +14,16 @@ config/name="GameJam"
 run/main_scene="uid://cjbew74phv1ir"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://bd4dmwkafpmr"
+
 [autoload]
 
 InventoryManager="*uid://de2p8ufdua7jx"
 LevelSuccessGlobal="*uid://bo0idq2kdn16f"
 Fullscreen="*uid://dnkcnxqbdeqot"
+AudioManager="*uid://cft4am1k30p70"
 
 [display]
 
