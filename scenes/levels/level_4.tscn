@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="7_fkk1g"]
 [ext_resource type="PackedScene" uid="uid://4vbpqf1lxao3" path="res://scenes/entities/schwupsiWanze.tscn" id="7_ugcn1"]
 
-[node name="level_3" type="Node2D" unique_id=893933719 groups=["level"]]
+[node name="level_4" type="Node2D" unique_id=893933719 groups=["level"]]
 
 [node name="DirectionalLight2D" parent="." unique_id=930675419 instance=ExtResource("7_fkk1g")]
 
@@ -35,7 +35,7 @@ flip_h = true
 flip_v = true
 
 [node name="Player" parent="." unique_id=1573041837 instance=ExtResource("2_f5jb5")]
-position = Vector2(-50, 322)
+position = Vector2(315, -77)
 
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_frjko")]
 position = Vector2(115, 192)
