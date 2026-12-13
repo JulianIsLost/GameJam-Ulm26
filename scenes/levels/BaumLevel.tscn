@@ -53,7 +53,7 @@ position = Vector2(0, 450)
 position = Vector2(132, 363)
 
 [node name="Chest" parent="." unique_id=1968898995 node_paths=PackedStringArray("inventory_ui") instance=ExtResource("8_nygag")]
-position = Vector2(561, 335)
+position = Vector2(561, 352.725)
 inventory_ui = NodePath("../InventoryUI")
 
 [node name="InventoryUI" parent="." unique_id=1769629606 instance=ExtResource("10_uvdjr")]
