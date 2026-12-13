@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3j3bxmvtpoyu"]
+
+[ext_resource type="Texture2D" uid="uid://slipmy4kh2oi" path="res://assets/visuals/lantern.png" id="1_mbnjm"]
+
+[sub_resource type="Gradient" id="Gradient_mbnjm"]
+offsets = PackedFloat32Array(0, 0.7014218)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_so1og"]
+gradient = SubResource("Gradient_mbnjm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Lantern" type="Sprite2D" unique_id=1708761716]
+texture = ExtResource("1_mbnjm")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=963710591]
+position = Vector2(8, -21)
+scale = Vector2(2.0722656, 2.0722656)
+color = Color(0.972549, 0.7294118, 0.19607843, 1)
+energy = 2.3
+range_layer_min = -100
+texture = SubResource("GradientTexture2D_so1og")
