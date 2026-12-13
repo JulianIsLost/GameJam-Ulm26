@@ -18,7 +18,7 @@ tile_map_data = PackedByteArray("AAD//xoAAQAGAAQAAAD//xkAAQAHAAEAAAD//xgAAQAEAAM
 tile_set = ExtResource("1_hldbq")
 
 [node name="Player" parent="." unique_id=1573041837 instance=ExtResource("2_fsnos")]
-position = Vector2(593, 130)
+position = Vector2(-157, 485)
 
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_mxx4w")]
 
