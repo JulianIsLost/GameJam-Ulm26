@@ -24,7 +24,7 @@ func _ready() -> void:
 	InventoryManager.item_equipped.connect(new_bug)
 	
 	print(get_tree().get_first_node_in_group("level"))
-	if get_tree().get_first_node_in_group("level"):
+	if get_tree().get_first_node_in_group("level") and get_tree().get_first_node_in_group("level").name != "level_0":
 		show_text()
 	else:
 		hide_text()

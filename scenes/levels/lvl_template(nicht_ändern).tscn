@@ -1,11 +1,12 @@
 [gd_scene format=4 uid="uid://6wype4km31kk"]
 
-[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/alle_tiles.tres" id="1_t275y"]
+[ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_t275y"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_f5jb5"]
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_frjko"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_f7rt6"]
+[ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_w61ch"]
 
-[node name="LvlTemplate" type="Node2D" unique_id=893933719]
+[node name="LvlTemplate" type="Node2D" unique_id=893933719 groups=["level"]]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2123959558]
 texture_filter = 1
@@ -25,3 +26,5 @@ shadow_enabled = true
 
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_f7rt6")]
 position = Vector2(1177, 447)
+
+[node name="Background" parent="." unique_id=954888429 instance=ExtResource("5_w61ch")]
