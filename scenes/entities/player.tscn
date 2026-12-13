@@ -208,7 +208,7 @@ shape = SubResource("RectangleShape2D_4vejd")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=266550501]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_uvdjr")
-animation = &"catch"
+animation = &"walk"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1141861547]
 collision_layer = 0
