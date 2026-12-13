@@ -50,6 +50,17 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_8a2wt"]
+offsets = PackedFloat32Array(0, 0.69483566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6jp82"]
+gradient = SubResource("Gradient_8a2wt")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="LevelPortal" type="Node2D" unique_id=375098935]
 script = ExtResource("1_8a2wt")
 
@@ -65,5 +76,11 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_40lxw")
 autoplay = "default"
 frame_progress = 0.24157278
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=982186049]
+position = Vector2(-3, 0)
+color = Color(0.4392157, 0, 0.24705882, 1)
+energy = 2.0
+texture = SubResource("GradientTexture2D_6jp82")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
