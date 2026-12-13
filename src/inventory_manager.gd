@@ -11,6 +11,11 @@ func add_item(item: ItemData) -> void:
 		collected_items.append(item)
 		inventory_updated.emit()
 
+func find_item(item: ItemData):
+	equipped_item = item
+	item_equipped.emit(item)
+	
+
 func equip_item(item: ItemData) -> void:
 	if collected_items.has(item):
 		equipped_item = item
