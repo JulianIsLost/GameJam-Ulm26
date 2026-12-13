@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dud6cpjlhu4qr"]
 
 [ext_resource type="Script" uid="uid://cg8xmw7gf3jtk" path="res://src/ui/inventory/inventory_ui.gd" id="1_ctn7s"]
-[ext_resource type="Texture2D" uid="uid://dc2qtfwe71ti4" path="res://assets/visuals/inventory/outline.png" id="2_8pb6k"]
+[ext_resource type="Texture2D" uid="uid://cjt6iwgns33ci" path="res://assets/visuals/inventory/outline.png" id="2_8pb6k"]
 [ext_resource type="PackedScene" uid="uid://ksd6uqcrkoky" path="res://scenes/ui/inventory/item_slot.tscn" id="2_a0on1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1y2um"]
 
 [sub_resource type="Theme" id="Theme_1y2um"]
 
-[node name="InventoryUI" type="CanvasLayer" unique_id=1769629606]
+[node name="InventoryUI" type="Node2D" unique_id=2123841747]
 script = ExtResource("1_ctn7s")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1780087940]
@@ -54,9 +54,6 @@ layout_mode = 2
 [node name="ItemSlot3" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2070414866 instance=ExtResource("2_a0on1")]
 layout_mode = 2
 
-[node name="ItemSlot4" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1306295343 instance=ExtResource("2_a0on1")]
-layout_mode = 2
-
 [node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer" unique_id=296005674]
 layout_mode = 2
 
@@ -67,7 +64,4 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="ItemSlot7" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1932509588 instance=ExtResource("2_a0on1")]
-layout_mode = 2
-
-[node name="ItemSlot8" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1843388363 instance=ExtResource("2_a0on1")]
 layout_mode = 2

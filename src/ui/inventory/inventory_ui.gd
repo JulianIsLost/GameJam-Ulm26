@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Node2D
 
 @onready var window_panel: PanelContainer = $PanelContainer
 @onready var row_container: VBoxContainer = $PanelContainer/TextureRect/MarginContainer/VBoxContainer
@@ -25,7 +25,7 @@ func toggle_menu() -> void:
 	else:
 		open_menu()
 
-func open_menu(duration: float = 0.5) -> void:
+func open_menu(duration: float = 0.3) -> void:
 	refresh_slots()
 	
 	if fade_tween:
@@ -35,7 +35,7 @@ func open_menu(duration: float = 0.5) -> void:
 	fade_tween = create_tween()
 	fade_tween.tween_property(window_panel, "modulate:a", 1.0, duration)
 
-func close_menu(duration: float = 0.5) -> void:
+func close_menu(duration: float = 0.3) -> void:
 	if fade_tween:
 		fade_tween.kill()
 	

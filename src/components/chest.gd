@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var inventory_ui: CanvasLayer
+@export var inventory_ui: Node2D
 var player_in_range: bool = false
 
 func _ready() -> void:

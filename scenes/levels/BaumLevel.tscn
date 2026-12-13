@@ -247,9 +247,8 @@ position = Vector2(561, 352.725)
 inventory_ui = NodePath("../InventoryUI")
 
 [node name="InventoryUI" parent="." unique_id=1769629606 instance=ExtResource("10_uvdjr")]
-offset = Vector2(60, 60)
+position = Vector2(562, 191)
 scale = Vector2(1.5, 1.5)
-transform = Transform2D(1.5, 0, 0, 1.5, 60, 60)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=295753134]
 energy = 0.54
