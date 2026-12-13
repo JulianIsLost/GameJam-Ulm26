@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx0sjnsp805mi"
-path="res://.godot/imported/baumast1.png-3aad0087c9e5694cf08d3510894aa8f4.ctex"
+uid="uid://dv21mgg4v1okj"
+path="res://.godot/imported/waterstrider.png-3ce83e1de01cc5f2b2e7e64b870ffca4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/visuals/baumast1.png"
-dest_files=["res://.godot/imported/baumast1.png-3aad0087c9e5694cf08d3510894aa8f4.ctex"]
+source_file="res://assets/visuals/entities/sprites/waterstrider.png"
+dest_files=["res://.godot/imported/waterstrider.png-3ce83e1de01cc5f2b2e7e64b870ffca4.ctex"]
 
 [params]
 

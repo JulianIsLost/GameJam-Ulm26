@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://207u3w4fnbve" path="res://src/entitites/player.gd" id="1_08t41"]
 [ext_resource type="Texture2D" uid="uid://b16viuawtpk7s" path="res://assets/visuals/entities/margret/catch.png" id="2_42nxq"]
-[ext_resource type="Shader" uid="uid://cs2s16a70ljq1" path="res://scenes/entities/margretschleife.gdshader" id="2_d4qa6"]
+[ext_resource type="Shader" uid="uid://cs2s16a70ljq1" path="res://shaders/margretschleife.gdshader" id="2_d4qa6"]
 [ext_resource type="Texture2D" uid="uid://vany3undd8r7" path="res://assets/visuals/entities/margret/idle.png" id="3_5u6hq"]
 [ext_resource type="Texture2D" uid="uid://cdcfk140de2le" path="res://assets/visuals/entities/margret/jump.png" id="4_5u6hq"]
 [ext_resource type="Texture2D" uid="uid://bs0yfk5vsfuak" path="res://assets/visuals/entities/margret/walk.png" id="4_d4qa6"]

@@ -29,6 +29,7 @@ shadow_enabled = true
 
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_ibugp")]
 position = Vector2(340, -96)
+lvl_id = 2
 
 [node name="Background" parent="." unique_id=954888429 instance=ExtResource("5_qpwj6")]
 position = Vector2(2250, 1045)
