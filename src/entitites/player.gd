@@ -82,6 +82,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -jump_velocity
 		
 	if current_bug_id == 5 and not is_mudded:
+		await get_tree().timer(0.5).timeout
 		is_mudded = true
 		mud_splattered.emit(0.6)
 	
