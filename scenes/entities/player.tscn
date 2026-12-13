@@ -13,9 +13,9 @@ size = Vector2(72, 122)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5u6hq"]
 shader = ExtResource("2_d4qa6")
 shader_parameter/lighter_color = Color(0.804, 0.29, 0.243, 1)
-shader_parameter/lighter_new = Color(1, 0, 1, 1)
-shader_parameter/darker_color = Color(0.804, 0.29, 0.243, 1)
-shader_parameter/darker_new = Color(1, 1, 0, 1)
+shader_parameter/lighter_new = Color(0.804, 0.29, 0.243, 1)
+shader_parameter/darker_color = Color(0.663, 0.18, 0.137, 1)
+shader_parameter/darker_new = Color(0.663, 0.18, 0.137, 1)
 shader_parameter/tolerance = 0.05
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ss7kx"]

@@ -43,6 +43,16 @@ func _physics_process(delta: float) -> void:
 	if InventoryManager.equipped_item:
 		current_bug_id = InventoryManager.equipped_item.id
 	
+		var mat := animated_sprite.material as ShaderMaterial
+		if mat:
+			mat.set_shader_parameter("lighter_new", InventoryManager.equipped_item.bug_color.lightened(0.2))
+			mat.set_shader_parameter("darker_new", InventoryManager.equipped_item.bug_color.darkened(0.2))
+	else:
+		var mat := animated_sprite.material as ShaderMaterial
+		if mat:
+			mat.set_shader_parameter("lighter_new", Color(0.804, 0.29, 0.243, 1.0))
+			mat.set_shader_parameter("darker_new", Color(0.663, 0.18, 0.137, 1.0))
+		
 	if current_bug_id == 1:
 		do_slide = true
 		accelleration = 0.5

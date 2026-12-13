@@ -46,7 +46,7 @@ animations = [{
 script = ExtResource("2_spkvh")
 display_name = "ladybug"
 sprite_frames = SubResource("SpriteFrames_qb768")
-bug_color = Color(1, 0, 0, 0.8156863)
+bug_color = Color(1, 0, 0, 1)
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]
