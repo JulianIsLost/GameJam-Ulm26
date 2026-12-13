@@ -156,7 +156,7 @@ func on_damage():
 	get_tree().call_deferred("change_scene_to_file","res://scenes/levels/"+str(get_parent().name)+".tscn")
 
 func _input(event):
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and not get_tree().get_first_node_in_group("level").name == "level_0":
 		get_tree().call_deferred("change_scene_to_file","res://scenes/levels/BaumLevel.tscn")
 
 
