@@ -6,10 +6,16 @@ extends Area2D
 
 @export var item_data: ItemData
 @export var isGrounded: bool
+@export var swap_axes: bool = false
+@export var max_distance = 1
+@export var speed = 1.0
 
 var center_position: Vector2
 var angle: float = 0.0
 var orbit_offset = Vector2(0,0)
+
+var old_x = 0
+var old_y = 0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 	
@@ -41,7 +47,12 @@ func create_item() -> ItemData:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	
-		angle += angular_speed * delta
+		if swap_axes:
+			var temp = orbit_offset.x
+			orbit_offset.x = orbit_offset.y
+			orbit_offset.y = temp
+
+		angle += angular_speed * delta * speed
 		var new_offset 
 		if not isGrounded:
 			new_offset = Vector2(
@@ -54,14 +65,26 @@ func _physics_process(delta: float) -> void:
 				0.0
 			)
 
-		if new_offset.x < orbit_offset.x:
-			find_child("AnimatedSprite2D").flip_h = true
-		else:
-			find_child("AnimatedSprite2D").flip_h = false
-
-		orbit_offset = new_offset
-
+		orbit_offset = new_offset * max_distance
+		
+		if swap_axes:
+			var temp = orbit_offset.x
+			orbit_offset.x = orbit_offset.y
+			orbit_offset.y = temp
 		position = center_position + orbit_offset
+		
+		if not swap_axes:
+			if position.x < old_x:
+				find_child("AnimatedSprite2D").flip_h = true
+			else:
+				find_child("AnimatedSprite2D").flip_h = false
+		else:
+			if position.y > old_y:
+				find_child("AnimatedSprite2D").flip_h = true
+			else:
+				find_child("AnimatedSprite2D").flip_h = false
+		old_x = position.x
+		old_y = position.y
 	
 
 func _on_area_entered(body: Node2D) -> void:
