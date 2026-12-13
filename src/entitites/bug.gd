@@ -10,6 +10,8 @@ extends Area2D
 var center_position: Vector2
 var angle: float = 0.0
 var orbit_offset = Vector2(0,0)
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -65,5 +67,22 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		InventoryManager.add_item(item_data)
 		InventoryManager.equip_item(item_data)
-		print(InventoryManager.equipped_item)
+		
+		$CollisionShape2D.set_deferred("disabled", true)
+	
+		# Snap immediately to pure white
+		var mat := sprite.material as ShaderMaterial
+		mat.set_shader_parameter("flash_amount", 1.0)
+		
+		var tween := create_tween().set_parallel(true)
+		# Fade the white flash back out over 0.15s (or leave at 1.0 to disappear as a white spark)
+		tween.tween_method(
+			func(val: float): mat.set_shader_parameter("flash_amount", val),
+			1.0, 0.0, 0.6
+		)
+		# Pop scale up, then shrink to zero
+		tween.tween_property(self, "scale", Vector2(1.4, 1.4), 0.08).set_ease(Tween.EASE_OUT)
+		tween.chain().tween_property(self, "scale", Vector2.ZERO, 0.2).set_ease(Tween.EASE_IN)
+		
+		await tween.finished
 		queue_free()
