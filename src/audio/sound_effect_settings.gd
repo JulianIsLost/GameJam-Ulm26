@@ -2,7 +2,8 @@ class_name SoundEffectSettings
 extends Resource
 
 enum SOUND_EFFECT_TYPE {
-	SOME_SOUND
+	FLATTERN,
+	QUIETSCHEN
 }
 
 @export_range(0, 10) var limit: int = 5

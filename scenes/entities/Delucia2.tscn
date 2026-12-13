@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_0sp31"]
 [ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="2_eaomu"]
 [ext_resource type="Shader" uid="uid://d08ab3b3irl7w" path="res://shaders/dissapear.gdshader" id="3_on3q3"]
-[ext_resource type="Texture2D" uid="uid://cnvntb6o3c7hh" path="res://assets/visuals/entities/sprites/flying_busy-peeper.png" id="4_4cbfh"]
+[ext_resource type="Texture2D" uid="uid://uoeb0nt2cn2p" path="res://assets/visuals/entities/sprites/makrelenkuschlerlaufen.png" id="4_0sp31"]
 
 [sub_resource type="Resource" id="Resource_d5tk3"]
 script = ExtResource("2_eaomu")
@@ -23,36 +23,29 @@ shader = ExtResource("3_on3q3")
 shader_parameter/flash_amount = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mqhi2"]
-atlas = ExtResource("4_4cbfh")
+[sub_resource type="AtlasTexture" id="AtlasTexture_eaomu"]
+atlas = ExtResource("4_0sp31")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dsles"]
-atlas = ExtResource("4_4cbfh")
+[sub_resource type="AtlasTexture" id="AtlasTexture_on3q3"]
+atlas = ExtResource("4_0sp31")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ubt4n"]
-atlas = ExtResource("4_4cbfh")
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cbfh"]
+atlas = ExtResource("4_0sp31")
 region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q6can"]
-atlas = ExtResource("4_4cbfh")
-region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_adqx1"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mqhi2")
+"texture": SubResource("AtlasTexture_eaomu")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dsles")
+"texture": SubResource("AtlasTexture_on3q3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ubt4n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q6can")
+"texture": SubResource("AtlasTexture_4cbfh")
 }],
 "loop": 1,
 "name": &"walk",
@@ -79,5 +72,7 @@ material = SubResource("ShaderMaterial_k6tgf")
 sprite_frames = SubResource("SpriteFrames_adqx1")
 animation = &"walk"
 autoplay = "walk"
+frame = 1
+frame_progress = 0.27413172
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

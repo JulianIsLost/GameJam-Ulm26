@@ -61,7 +61,7 @@ script = ExtResource("2_cuem1")
 id = 4
 display_name = "Spritz-Springer"
 sprite_frames = SubResource("SpriteFrames_dtiy2")
-bug_color = Color(0.72156864, 0.69803923, 0.15294118, 1)
+bug_color = Color(0.8901961, 0.89411765, 0.15294118, 1)
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]

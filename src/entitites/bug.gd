@@ -17,6 +17,7 @@ var orbit_offset = Vector2(0,0)
 var old_x = 0
 var old_y = 0
 
+var flap_sound: AudioStreamPlayer2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 	
 # Called when the node enters the scene tree for the first time.
@@ -29,7 +30,6 @@ func _ready() -> void:
 		item_data = create_item()
 	
 	find_child("Halo").self_modulate = item_data.bug_color
-
 
 func create_item() -> ItemData:
 	var fallback := ItemData.new()
@@ -85,7 +85,6 @@ func _physics_process(delta: float) -> void:
 				find_child("AnimatedSprite2D").flip_h = false
 		old_x = position.x
 		old_y = position.y
-	
 
 func _on_area_entered(body: Node2D) -> void:
 	if body.is_in_group("playerNet"):
