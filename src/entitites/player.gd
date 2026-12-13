@@ -24,7 +24,7 @@ func _ready() -> void:
 	animated_sprite.animation_finished.connect(_on_animation_finished)
 	animated_sprite.play("idle")
 	animated_sprite.flip_h = true
-
+	
 func _on_animation_finished() -> void:
 	if animated_sprite.animation == "catch":
 		is_catching = false
@@ -161,7 +161,10 @@ func on_damage():
 func _input(event):
 	if get_tree().get_first_node_in_group("level"):
 		if event.is_action_pressed("ui_cancel") and not get_tree().get_first_node_in_group("level").name == "level_0":
-			get_tree().call_deferred("change_scene_to_file","res://scenes/levels/BaumLevel.tscn")
+			if InventoryManager.equipped_item:
+				InventoryManager.add_item(InventoryManager.equipped_item)
+				InventoryManager.equipped_item = null
+				get_tree().call_deferred("change_scene_to_file","res://scenes/levels/BaumLevel.tscn")
 
 
 func on_water(body: Node2D) -> void:
