@@ -55,9 +55,9 @@ func _physics_process(delta: float) -> void:
 		
 	if current_bug_id == 1:
 		do_slide = true
-		accelleration = 0.5
-		speed = 600
-		air_strafe_speed = 0.5
+		accelleration = 0.3
+		speed = 900
+		air_strafe_speed = 0.3
 	else:
 		speed = base_speed
 		jump_velocity = base_jump_velocity
