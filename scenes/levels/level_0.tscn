@@ -6,12 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_xy1qu"]
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_jjvta"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_3mnpy"]
+[ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="7_3mnpy"]
 
 [node name="level_0" type="Node2D" unique_id=893933719 groups=["level"]]
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("1_jjvta")]
 position = Vector2(2290, -42)
-isGrounded = true
 
 [node name="Background" parent="." unique_id=954888429 instance=ExtResource("1_xy1qu")]
 
@@ -110,3 +110,5 @@ offset_top = -44.0
 offset_right = 2646.0
 offset_bottom = -7.0
 text = "Try to get to the portal"
+
+[node name="DirectionalLight2D2" parent="." unique_id=930675419 instance=ExtResource("7_3mnpy")]

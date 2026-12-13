@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://n8btunis8ymh"]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" unique_id=930675419]
-energy = 0.5
+energy = 0.4
 blend_mode = 1
 range_layer_min = -101

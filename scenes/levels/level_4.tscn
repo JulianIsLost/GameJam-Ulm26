@@ -31,3 +31,5 @@ position = Vector2(0, -2)
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_5vn0v")]
 position = Vector2(-248, 151)
+
+[node name="DirectionalLight2D2" parent="." unique_id=2007145926 instance=ExtResource("6_4wsov")]
