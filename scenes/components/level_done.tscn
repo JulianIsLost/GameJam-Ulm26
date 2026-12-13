@@ -79,7 +79,7 @@ frame_progress = 0.842083
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=8087839]
 position = Vector2(-3, 0)
 color = Color(0.5921569, 0.52156866, 0, 1)
-energy = 2.0
+energy = 3.0
 texture = SubResource("GradientTexture2D_rgiv1")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

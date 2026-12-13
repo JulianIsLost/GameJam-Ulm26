@@ -10,6 +10,8 @@
 
 [node name="level_3" type="Node2D" unique_id=893933719 groups=["level"]]
 
+[node name="DirectionalLight2D" parent="." unique_id=930675419 instance=ExtResource("7_fkk1g")]
+
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2123959558]
 texture_filter = 1
 position = Vector2(8, 8)
@@ -22,12 +24,6 @@ position = Vector2(-229, 291)
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_frjko")]
 position = Vector2(-35, 138)
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=2016011244]
-position = Vector2(489, 80)
-rotation = 0.44288814
-energy = 0.2
-shadow_enabled = true
-
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_f7rt6")]
 position = Vector2(1770, 518)
 lvl_id = 3
@@ -37,5 +33,3 @@ position = Vector2(948, 271)
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("6_ftfob")]
 position = Vector2(499, 160)
-
-[node name="DirectionalLight2D2" parent="." unique_id=930675419 instance=ExtResource("7_fkk1g")]
