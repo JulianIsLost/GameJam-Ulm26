@@ -1,20 +1,21 @@
 [gd_scene format=4 uid="uid://c554uvcul0dv1"]
 
 [ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_r7nl3"]
+[ext_resource type="Script" uid="uid://2ws20y37t0td" path="res://src/levels/derbaumcontroller.gd" id="2_0jwq7"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_us566"]
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_q32yx"]
 [ext_resource type="Texture2D" uid="uid://biv611eo12bly" path="res://assets/visuals/baum.png" id="4_q5vrx"]
 [ext_resource type="Texture2D" uid="uid://bx0sjnsp805mi" path="res://assets/visuals/baumast1.png" id="5_lekuk"]
 [ext_resource type="PackedScene" uid="uid://c1jotn88qhgog" path="res://scenes/components/level_portal.tscn" id="6_nygag"]
-[ext_resource type="PackedScene" uid="uid://bdrh4kru5crn6" path="res://scenes/entities/rinkelflumpser.tscn" id="7_lekuk"]
 [ext_resource type="PackedScene" uid="uid://bhuv1i70lnhjn" path="res://scenes/components/chest.tscn" id="8_nygag"]
-[ext_resource type="PackedScene" uid="uid://4vbpqf1lxao3" path="res://scenes/entities/schwupsiWanze.tscn" id="9_s1tgu"]
 [ext_resource type="PackedScene" uid="uid://dud6cpjlhu4qr" path="res://scenes/ui/inventory/inventory_ui.tscn" id="10_uvdjr"]
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="11_olx4c"]
 
 [node name="BaumLevel" type="Node2D" unique_id=1845884185]
 
-[node name="DerBaum" type="Node2D" parent="." unique_id=1046420838]
+[node name="DerBaum" type="Node2D" parent="." unique_id=1046420838 node_paths=PackedStringArray("branches")]
+script = ExtResource("2_0jwq7")
+branches = [NodePath("BaumStamm/Ast1"), NodePath("BaumStamm/Ast2")]
 
 [node name="BaumStamm" type="Sprite2D" parent="DerBaum" unique_id=897130200]
 z_index = -1
@@ -22,14 +23,23 @@ position = Vector2(0, -330)
 texture = ExtResource("4_q5vrx")
 
 [node name="Ast1" type="Sprite2D" parent="DerBaum/BaumStamm" unique_id=966526686]
+visible = false
 texture = ExtResource("5_lekuk")
 
 [node name="LevelPortal" parent="DerBaum/BaumStamm/Ast1" unique_id=375098935 instance=ExtResource("6_nygag")]
-position = Vector2(454, 259)
+position = Vector2(445, 260)
 lvl_id = 1
+aktive = false
 
-[node name="LevelPortal2" parent="DerBaum/BaumStamm/Ast1" unique_id=1546220611 instance=ExtResource("6_nygag")]
-position = Vector2(53, 456)
+[node name="Ast2" type="Sprite2D" parent="DerBaum/BaumStamm" unique_id=24439372]
+visible = false
+position = Vector2(-7, -114)
+texture = ExtResource("5_lekuk")
+
+[node name="LevelPortal" parent="DerBaum/BaumStamm/Ast2" unique_id=602798911 instance=ExtResource("6_nygag")]
+position = Vector2(445, 260)
+lvl_id = 1
+aktive = false
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1026351927]
 texture_filter = 1
@@ -42,15 +52,9 @@ position = Vector2(0, 450)
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_q32yx")]
 position = Vector2(132, 363)
 
-[node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_lekuk")]
-position = Vector2(29, 277)
-
 [node name="Chest" parent="." unique_id=1968898995 node_paths=PackedStringArray("inventory_ui") instance=ExtResource("8_nygag")]
 position = Vector2(561, 335)
 inventory_ui = NodePath("../InventoryUI")
-
-[node name="Bug2" parent="." unique_id=814909117 instance=ExtResource("9_s1tgu")]
-position = Vector2(679, 309)
 
 [node name="InventoryUI" parent="." unique_id=1769629606 instance=ExtResource("10_uvdjr")]
 
