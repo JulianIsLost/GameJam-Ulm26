@@ -1,19 +1,28 @@
 [gd_scene format=3 uid="uid://bhuv1i70lnhjn"]
 
 [ext_resource type="Script" uid="uid://buw3mbk1pojo1" path="res://src/components/chest.gd" id="1_wrs7o"]
+[ext_resource type="Texture2D" uid="uid://larvcwnabhta" path="res://assets/visuals/greenhouse.png" id="2_yki85"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wrs7o"]
-radius = 100.0
+radius = 75.42546
 
 [node name="Chest" type="Area2D" unique_id=1968898995]
 collision_layer = 0
 script = ExtResource("1_wrs7o")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=156042227]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1907855081]
+position = Vector2(0, -38)
 shape = SubResource("CircleShape2D_wrs7o")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1798750364]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -96.0
+offset_right = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_yki85")
