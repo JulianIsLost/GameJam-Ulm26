@@ -57,6 +57,9 @@ position = Vector2(561, 335)
 inventory_ui = NodePath("../InventoryUI")
 
 [node name="InventoryUI" parent="." unique_id=1769629606 instance=ExtResource("10_uvdjr")]
+offset = Vector2(60, 60)
+scale = Vector2(1.5, 1.5)
+transform = Transform2D(1.5, 0, 0, 1.5, 60, 60)
 
 [node name="Background" parent="." unique_id=954888429 instance=ExtResource("11_olx4c")]
 position = Vector2(-610, 73)

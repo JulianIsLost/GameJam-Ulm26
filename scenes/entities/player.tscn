@@ -2,12 +2,21 @@
 
 [ext_resource type="Script" uid="uid://207u3w4fnbve" path="res://src/entitites/player.gd" id="1_08t41"]
 [ext_resource type="Texture2D" uid="uid://b16viuawtpk7s" path="res://assets/visuals/entities/margret/catch.png" id="2_42nxq"]
+[ext_resource type="Shader" uid="uid://cs2s16a70ljq1" path="res://scenes/entities/margretschleife.gdshader" id="2_d4qa6"]
 [ext_resource type="Texture2D" uid="uid://vany3undd8r7" path="res://assets/visuals/entities/margret/idle.png" id="3_5u6hq"]
 [ext_resource type="Texture2D" uid="uid://cdcfk140de2le" path="res://assets/visuals/entities/margret/jump.png" id="4_5u6hq"]
 [ext_resource type="Texture2D" uid="uid://bs0yfk5vsfuak" path="res://assets/visuals/entities/margret/walk.png" id="4_d4qa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4vejd"]
 size = Vector2(72, 122)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5u6hq"]
+shader = ExtResource("2_d4qa6")
+shader_parameter/lighter_color = Color(0.804, 0.29, 0.243, 1)
+shader_parameter/lighter_new = Color(1, 0, 1, 1)
+shader_parameter/darker_color = Color(0.804, 0.29, 0.243, 1)
+shader_parameter/darker_new = Color(1, 1, 0, 1)
+shader_parameter/tolerance = 0.05
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ss7kx"]
 atlas = ExtResource("2_42nxq")
@@ -207,6 +216,7 @@ shape = SubResource("RectangleShape2D_4vejd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=266550501]
 texture_filter = 1
+material = SubResource("ShaderMaterial_5u6hq")
 sprite_frames = SubResource("SpriteFrames_uvdjr")
 animation = &"walk"
 
