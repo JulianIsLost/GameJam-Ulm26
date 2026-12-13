@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_frjko"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_f7rt6"]
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_w61ch"]
+[ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="6_sua5i"]
 
 [node name="LvlTemplate" type="Node2D" unique_id=893933719 groups=["level"]]
 
@@ -18,13 +19,10 @@ position = Vector2(0, 450)
 
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_frjko")]
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=2016011244]
-position = Vector2(489, 80)
-rotation = 0.44288814
-energy = 0.2
-shadow_enabled = true
-
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_f7rt6")]
 position = Vector2(1177, 447)
 
 [node name="Background" parent="." unique_id=954888429 instance=ExtResource("5_w61ch")]
+
+[node name="DirectionalLight2D" parent="." unique_id=930675419 instance=ExtResource("6_sua5i")]
+position = Vector2(0, -2)

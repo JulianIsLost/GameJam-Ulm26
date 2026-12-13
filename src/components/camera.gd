@@ -72,13 +72,10 @@ func on_damage():
 
 func show_text():
 	find_child("TextEdit").visible = true
-	print("show")
 
 func hide_text():
-	print("hidde")
 	find_child("TextEdit").visible = false
 	
 func new_bug(an_item):
-	print(an_item)
 	if an_item.id == 3:
 		wonky_mode = true
