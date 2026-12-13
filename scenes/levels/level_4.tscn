@@ -35,7 +35,7 @@ flip_h = true
 flip_v = true
 
 [node name="Player" parent="." unique_id=1573041837 instance=ExtResource("2_f5jb5")]
-position = Vector2(315, -77)
+position = Vector2(-38, 318)
 
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_frjko")]
 position = Vector2(115, 192)
