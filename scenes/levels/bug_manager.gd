@@ -11,4 +11,4 @@ func _ready() -> void:
 			if bug.item_data.id == item.id:
 				bug_valid = true
 		
-		bug.visible = bug_valid
+		bug.visible = true
