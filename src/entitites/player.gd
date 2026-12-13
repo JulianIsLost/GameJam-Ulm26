@@ -29,7 +29,7 @@ func _on_animation_finished() -> void:
 	if animated_sprite.animation == "catch":
 		is_catching = false
 		get_child(4).get_child(0).disabled = true
-		animated_sprite.offset.x = 0.0
+		animated_sprite.offset.x = 8.0
 
 func _physics_process(delta: float) -> void:
 	if (in_water):
