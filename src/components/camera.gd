@@ -9,6 +9,7 @@ var new_x
 var dmg_color = Color(1.0, 0.0, 0.0, 0.596)
 var wonky_mode = false
 var total_time = 0
+var last_player_x = null
 
 func _init() -> void:
 	pass
@@ -49,6 +50,13 @@ func move_camera(x_position, y_position, direction, delta):
 		x_position = position.x
 	if y_position == null:
 		y_position = position.y
+		
+	var player_speed = 0.0
+	if last_player_x != null and delta > 0:
+		player_speed = abs(x_position - last_player_x) / delta
+	last_player_x = x_position
+
+	var dynamic_speed = camera_speed_x * max(1.0, player_speed / 250.0)
 
 	var new_y = y_position - y_offset
 	var t
@@ -58,8 +66,8 @@ func move_camera(x_position, y_position, direction, delta):
 	elif direction == 1 or new_x == null:
 		new_x = x_position + x_offset
 	
-	var lerp_x = position.x + (new_x - position.x) * delta * camera_speed_x
-	#var lerp_y = position.y + (new_y - position.y) * delta * camera_speed_y
+	var weight = clampf(delta * dynamic_speed, 0.0, 1.0)
+	var lerp_x = position.x + (new_x - position.x) * weight
 	
 	t = Transform2D(0,Vector2(lerp_x, new_y))
 	transform = t
