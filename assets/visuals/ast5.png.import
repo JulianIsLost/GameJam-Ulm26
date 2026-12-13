@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx0sjnsp805mi"
-path="res://.godot/imported/baumast1.png-3aad0087c9e5694cf08d3510894aa8f4.ctex"
+uid="uid://btichtrh6vmdd"
+path="res://.godot/imported/ast5.png-1ed2f9b250852b3cf14c11656e7e2b74.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/visuals/baumast1.png"
-dest_files=["res://.godot/imported/baumast1.png-3aad0087c9e5694cf08d3510894aa8f4.ctex"]
+source_file="res://assets/visuals/ast5.png"
+dest_files=["res://.godot/imported/ast5.png-1ed2f9b250852b3cf14c11656e7e2b74.ctex"]
 
 [params]
 
