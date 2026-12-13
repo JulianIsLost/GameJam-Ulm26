@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var window_panel: PanelContainer = $PanelContainer
 @onready var row_container: VBoxContainer = $PanelContainer/TextureRect/MarginContainer/VBoxContainer
 
+var fade_tween: Tween
 var slots: Array[ItemSlot] = []
 
 func _ready() -> void:
@@ -24,12 +25,24 @@ func toggle_menu() -> void:
 	else:
 		open_menu()
 
-func open_menu() -> void:
+func open_menu(duration: float = 0.5) -> void:
 	refresh_slots()
-	window_panel.show()
+	
+	if fade_tween:
+		fade_tween.kill()
+	
+	window_panel.visible = true
+	fade_tween = create_tween()
+	fade_tween.tween_property(window_panel, "modulate:a", 1.0, duration)
 
-func close_menu() -> void:
-	window_panel.hide()
+func close_menu(duration: float = 0.5) -> void:
+	if fade_tween:
+		fade_tween.kill()
+	
+	fade_tween = create_tween()
+	fade_tween.tween_property(window_panel, "modulate:a", 0.0, duration)
+	# Hide the node only after it reaches 0 opacity so buttons aren't clickable while invisible
+	fade_tween.tween_callback(window_panel.hide)
 
 func refresh_slots() -> void:
 	var items: Array[ItemData] = InventoryManager.collected_items

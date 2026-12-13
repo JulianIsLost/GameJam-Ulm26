@@ -1,20 +1,10 @@
 [gd_scene format=3 uid="uid://dud6cpjlhu4qr"]
 
 [ext_resource type="Script" uid="uid://cg8xmw7gf3jtk" path="res://src/ui/inventory/inventory_ui.gd" id="1_ctn7s"]
+[ext_resource type="Texture2D" uid="uid://dc2qtfwe71ti4" path="res://assets/visuals/inventory/outline.png" id="2_8pb6k"]
 [ext_resource type="PackedScene" uid="uid://ksd6uqcrkoky" path="res://scenes/ui/inventory/item_slot.tscn" id="2_a0on1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1y2um"]
-
-[sub_resource type="Gradient" id="Gradient_ifdns"]
-offsets = PackedFloat32Array(0, 0.125, 0.515, 0.925, 1)
-colors = PackedColorArray(0.00033109038, 0.0001226544, 2.2977942e-05, 1, 0.17712064, 0.096784055, 0.022261402, 1, 0.17712064, 0.096784055, 0.022261402, 1, 0.17712064, 0.096784055, 0.022261402, 1, 0.00033109038, 0.0001226544, 2.2977942e-05, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_j6jj2"]
-gradient = SubResource("Gradient_ifdns")
-width = 157
-height = 85
-fill_from = Vector2(1, 0)
-fill_to = Vector2(0, 0)
 
 [sub_resource type="Theme" id="Theme_1y2um"]
 
@@ -35,9 +25,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_1y2um")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=2068233749]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=1640741180]
 layout_mode = 2
-texture = SubResource("GradientTexture2D_j6jj2")
+texture = ExtResource("2_8pb6k")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer/TextureRect" unique_id=1400866046]
 layout_mode = 0

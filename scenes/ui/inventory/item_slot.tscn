@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ksd6uqcrkoky"]
 
 [ext_resource type="Script" uid="uid://xp4oaf1nyn8i" path="res://src/ui/inventory/item_slot.gd" id="1_dxhvd"]
-[ext_resource type="Texture2D" uid="uid://c7ttboekoj4gw" path="res://assets/visuals/Inventory.png" id="2_1y2um"]
+[ext_resource type="Texture2D" uid="uid://c7ttboekoj4gw" path="res://assets/visuals/inventory/slot.png" id="2_1y2um"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1y2um"]
 
