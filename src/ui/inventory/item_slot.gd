@@ -4,7 +4,7 @@ extends TextureButton
 signal slot_selected(item: ItemData)
 
 @onready var slot_icon: TextureRect = $SlotIcon
-@onready var item_icon: TextureRect = $ItemIcon
+@onready var animated_sprite: AnimatedSprite2D = $BugIcon
 
 var item_data: ItemData
 
@@ -13,17 +13,15 @@ func _ready() -> void:
 
 func setup(item: ItemData, is_equipped: bool) -> void:
 	item_data = item
-	
 	if item == null:
-		item_icon.texture = item.icon
-		item_icon.hide()
-		tooltip_text = ""
+		animated_sprite.stop()
+		animated_sprite.hide()
 		disabled = true
 		return
 	
-	item_icon.texture = item.icon
-	item_icon.show()
-	tooltip_text = "%s\n%s" % [item.display_name, item.description]
+	animated_sprite.sprite_frames = item.sprite_frames
+	animated_sprite.show()
+	animated_sprite.play("default")
 	disabled = is_equipped
 
 func _on_pressed() -> void:

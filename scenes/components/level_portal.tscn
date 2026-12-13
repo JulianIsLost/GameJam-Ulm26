@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1jotn88qhgog"]
 
 [ext_resource type="Script" uid="uid://cmyn2d2i52t38" path="res://src/components/level_portal.gd" id="1_8a2wt"]
-[ext_resource type="Texture2D" uid="uid://g0w174fyj0j7" path="res://assets/visuals/woosh.png" id="2_8a2wt"]
+[ext_resource type="Texture2D" uid="uid://g0w174fyj0j7" path="res://assets/visuals/portals/woosh.png" id="2_8a2wt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w41i6"]
 radius = 22.0

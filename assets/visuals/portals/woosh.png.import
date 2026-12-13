@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://g0w174fyj0j7"
-path="res://.godot/imported/woosh.png-0ed245e8473aecdb251b091553428c56.ctex"
+path="res://.godot/imported/woosh.png-feec37efffe610982451bc556bfed9fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/visuals/woosh.png"
-dest_files=["res://.godot/imported/woosh.png-0ed245e8473aecdb251b091553428c56.ctex"]
+source_file="res://assets/visuals/portals/woosh.png"
+dest_files=["res://.godot/imported/woosh.png-feec37efffe610982451bc556bfed9fe.ctex"]
 
 [params]
 
