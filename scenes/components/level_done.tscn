@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://boi023exjduim"]
 
 [ext_resource type="Script" uid="uid://b3ifk2ef1yexs" path="res://src/components/level_done.gd" id="1_aeqx8"]
-[ext_resource type="Texture2D" uid="uid://g0w174fyj0j7" path="res://assets/visuals/woosh.png" id="2_aeqx8"]
+[ext_resource type="Texture2D" uid="uid://wysmppdfyw2s" path="res://assets/visuals/portals/woosh_yellow.png" id="2_aeqx8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aeqx8"]
 size = Vector2(32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l8gsc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_elcb7"]
 atlas = ExtResource("2_aeqx8")
 region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ar1cg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_iw325"]
 atlas = ExtResource("2_aeqx8")
 region = Rect2(64, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nglli"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvowj"]
 atlas = ExtResource("2_aeqx8")
 region = Rect2(128, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hh4go"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6ek2"]
 atlas = ExtResource("2_aeqx8")
 region = Rect2(192, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7r0w4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_yewlj"]
 atlas = ExtResource("2_aeqx8")
 region = Rect2(256, 0, 64, 64)
 
@@ -30,24 +30,35 @@ region = Rect2(256, 0, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l8gsc")
+"texture": SubResource("AtlasTexture_elcb7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ar1cg")
+"texture": SubResource("AtlasTexture_iw325")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nglli")
+"texture": SubResource("AtlasTexture_jvowj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hh4go")
+"texture": SubResource("AtlasTexture_c6ek2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7r0w4")
+"texture": SubResource("AtlasTexture_yewlj")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 7.0
 }]
+
+[sub_resource type="Gradient" id="Gradient_8a2wt"]
+offsets = PackedFloat32Array(0, 0.69483566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rgiv1"]
+gradient = SubResource("Gradient_8a2wt")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="LevelDone" type="Node2D" unique_id=2071351351]
 script = ExtResource("1_aeqx8")
@@ -64,5 +75,11 @@ sprite_frames = SubResource("SpriteFrames_elcb7")
 autoplay = "default"
 frame = 4
 frame_progress = 0.842083
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=8087839]
+position = Vector2(-3, 0)
+color = Color(0.5921569, 0.52156866, 0, 1)
+energy = 2.0
+texture = SubResource("GradientTexture2D_rgiv1")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
