@@ -3,12 +3,49 @@
 [ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_a8vuw"]
 [ext_resource type="Texture2D" uid="uid://cv0x4x41pf6x2" path="res://assets/visuals/entities/sprites/Käfer_grün_2.png" id="2_gpkx0"]
 [ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="2_ro11b"]
+[ext_resource type="Texture2D" uid="uid://c7whbba1ij7f4" path="res://assets/visuals/entities/sprites/Käfer_grün_1.png" id="3_gpkx0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23ahr"]
+atlas = ExtResource("3_gpkx0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujond"]
+atlas = ExtResource("3_gpkx0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yujwb"]
+atlas = ExtResource("3_gpkx0")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkmql"]
+atlas = ExtResource("3_gpkx0")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o1xi0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23ahr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujond")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yujwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkmql")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="Resource" id="Resource_xe4ug"]
 script = ExtResource("2_ro11b")
 id = 2
 display_name = "Schwupsiwanze"
-icon = ExtResource("2_gpkx0")
+sprite_frames = SubResource("SpriteFrames_o1xi0")
 bug_color = Color(0, 0.85490197, 0, 1)
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
 

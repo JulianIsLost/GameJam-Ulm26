@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ksd6uqcrkoky"]
 
-[ext_resource type="Script" uid="uid://bqhbgbyisbmik" path="res://src/ui/inventory/item_slot.gd" id="1_dxhvd"]
+[ext_resource type="Script" uid="uid://xp4oaf1nyn8i" path="res://src/ui/inventory/item_slot.gd" id="1_dxhvd"]
 [ext_resource type="Texture2D" uid="uid://c7ttboekoj4gw" path="res://assets/visuals/Inventory.png" id="2_1y2um"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1y2um"]
 
 [node name="ItemSlot" type="TextureButton" unique_id=156843133]
 custom_minimum_size = Vector2(32, 32)
@@ -14,6 +16,7 @@ stretch_mode = 5
 script = ExtResource("1_dxhvd")
 
 [node name="SlotIcon" type="TextureRect" parent="." unique_id=964143327]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +28,6 @@ texture = ExtResource("2_1y2um")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ItemIcon" type="TextureRect" parent="." unique_id=711429520]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="BugIcon" type="AnimatedSprite2D" parent="." unique_id=1401058708]
+sprite_frames = SubResource("SpriteFrames_1y2um")
+offset = Vector2(16, 15)
