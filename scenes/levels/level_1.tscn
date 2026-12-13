@@ -25,6 +25,7 @@ energy = 0.2
 shadow_enabled = true
 
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_x42e6")]
-position = Vector2(1139, 446)
+position = Vector2(87, 454)
+lvl_id = 1
 
 [node name="ParallaxBackground" parent="." unique_id=551274921 instance=ExtResource("5_6761a")]

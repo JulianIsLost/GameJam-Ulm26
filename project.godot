@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 [autoload]
 
 InventoryManager="*uid://de2p8ufdua7jx"
+LevelSuccessGlobal="*uid://bo0idq2kdn16f"
 
 [display]
 
