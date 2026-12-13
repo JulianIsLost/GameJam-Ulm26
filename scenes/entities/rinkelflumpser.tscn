@@ -55,6 +55,7 @@ animations = [{
 
 [node name="Bug" type="Area2D" unique_id=1353190455]
 collision_layer = 16
+collision_mask = 256
 script = ExtResource("1_02act")
 item_data = ExtResource("2_1640v")
 

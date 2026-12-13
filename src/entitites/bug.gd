@@ -16,6 +16,7 @@ var orbit_offset = Vector2(0,0)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	center_position = position # Anchor center
+	area_entered.connect(_on_area_entered)
 	angle = randf() * TAU
 	
 	if item_data == null:
@@ -63,8 +64,8 @@ func _physics_process(delta: float) -> void:
 		position = center_position + orbit_offset
 	
 
-func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+func _on_area_entered(body: Node2D) -> void:
+	if body.is_in_group("playerNet"):
 		InventoryManager.find_item(item_data)
 		
 		$CollisionShape2D.set_deferred("disabled", true)
