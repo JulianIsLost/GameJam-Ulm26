@@ -5,13 +5,12 @@ var base_jump_velocity = -550.0
 var base_air_strafe_speed = 10
 var base_accelleration = 10
 var direction = null
-var base_do_slide = false
 
 var speed = base_speed
 var jump_velocity = base_jump_velocity
 var air_strafe_speed = base_air_strafe_speed
 var accelleration = base_accelleration
-var do_slide = base_do_slide
+var do_slide = false
 var in_water = false
 
 @onready var animated_sprite = $AnimatedSprite2D
@@ -64,7 +63,7 @@ func _physics_process(delta: float) -> void:
 		jump_velocity = base_jump_velocity
 		air_strafe_speed = base_air_strafe_speed
 		accelleration = base_accelleration
-		do_slide = base_do_slide
+		do_slide = false
 	
 	if current_bug_id == 0:
 		set_collision_mask_value(8, false)
