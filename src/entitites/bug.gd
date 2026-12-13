@@ -65,8 +65,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		InventoryManager.add_item(item_data)
-		InventoryManager.equip_item(item_data)
+		InventoryManager.find_item(item_data)
 		
 		$CollisionShape2D.set_deferred("disabled", true)
 	

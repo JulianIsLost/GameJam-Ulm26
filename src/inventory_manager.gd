@@ -14,9 +14,3 @@ func add_item(item: ItemData) -> void:
 func find_item(item: ItemData):
 	equipped_item = item
 	item_equipped.emit(item)
-	
-
-func equip_item(item: ItemData) -> void:
-	if collected_items.has(item):
-		equipped_item = item
-		item_equipped.emit(item)
