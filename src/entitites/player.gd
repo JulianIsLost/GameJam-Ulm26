@@ -29,6 +29,7 @@ func _ready() -> void:
 func _on_animation_finished() -> void:
 	if animated_sprite.animation == "catch":
 		is_catching = false
+		get_child(4).get_child(0).disabled = true
 		animated_sprite.offset.x = 0.0
 
 func _physics_process(delta: float) -> void:
@@ -141,10 +142,8 @@ func update_animations() -> void:
 			animated_sprite.play("idle")
 	
 func updateGravity(item : ItemData):
-	print("step one")
 	if item.id == 2:
 			position.y -= 2
-			print("step three")
 
 func on_hazard(body: Node2D) -> void:
 	on_damage()
@@ -165,6 +164,7 @@ func on_water(body: Node2D) -> void:
 	
 func start_catch() -> void:
 	is_catching = true
+	get_child(4).get_child(0).disabled = false
 	animated_sprite.stop()
 	animated_sprite.play("catch")
 
