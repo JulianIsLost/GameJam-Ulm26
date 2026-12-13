@@ -21,7 +21,7 @@ tile_map_data = PackedByteArray("AAAEAA4AAQAJAAEAAAAEAA0AAQAHAAQAAAAEAAwAAQAGAAQ
 tile_set = ExtResource("1_fiq81")
 
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_ibugp")]
-position = Vector2(499, 160)
+position = Vector2(503, 124)
 
 [node name="CrystalCluster" parent="." unique_id=1591786961 instance=ExtResource("4_qsp8v")]
 position = Vector2(-269, 776)
