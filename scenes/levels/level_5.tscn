@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_vvoq0"]
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_tqnj0"]
 [ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="6_dwyms"]
+[ext_resource type="PackedScene" uid="uid://dfplty2spv6yi" path="res://scenes/entities/ameise.tscn" id="7_fsnos"]
 
 [node name="level_5" type="Node2D" unique_id=893933719 groups=["level"]]
 
@@ -28,3 +29,7 @@ position = Vector2(114, 95)
 
 [node name="DirectionalLight2D" parent="." unique_id=930675419 instance=ExtResource("6_dwyms")]
 position = Vector2(0, -2)
+
+[node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_fsnos")]
+position = Vector2(691, 88)
+isGrounded = true
