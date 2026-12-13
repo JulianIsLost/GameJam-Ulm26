@@ -2,11 +2,51 @@
 
 [ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_6ans0"]
 [ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="2_ifwtw"]
+[ext_resource type="Texture2D" uid="uid://b6y5q7e3npjuu" path="res://assets/visuals/entities/sprites/Ameise_2.png" id="3_ifwtw"]
 [ext_resource type="Shader" uid="uid://d08ab3b3irl7w" path="res://shaders/dissapear.gdshader" id="3_mpawn"]
 [ext_resource type="Texture2D" uid="uid://bn6hol0laacvm" path="res://assets/visuals/entities/sprites/Ameise_1.png" id="4_6ans0"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lra5"]
+atlas = ExtResource("3_ifwtw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2eqa"]
+atlas = ExtResource("3_ifwtw")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcx0n"]
+atlas = ExtResource("3_ifwtw")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi8fs"]
+atlas = ExtResource("3_ifwtw")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vvoq0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lra5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2eqa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcx0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hi8fs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="Resource" id="Resource_14cwe"]
 script = ExtResource("2_ifwtw")
+id = 5
+display_name = "armeise"
+sprite_frames = SubResource("SpriteFrames_vvoq0")
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]

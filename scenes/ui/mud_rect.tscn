@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bydkx4dnp53y"]
+
+[ext_resource type="Shader" uid="uid://y4x51amp03x0" path="res://shaders/dirt.gdshader" id="1_ub2iv"]
+[ext_resource type="Script" uid="uid://bfestql13rpjf" path="res://src/ui/mud_overlay.gd" id="2_i2y3e"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dwyms"]
+frequency = 0.015
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6xwso"]
+noise = SubResource("FastNoiseLite_dwyms")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ke18"]
+shader = ExtResource("1_ub2iv")
+shader_parameter/mud_texture = SubResource("NoiseTexture2D_6xwso")
+shader_parameter/dirt_amount = 0.5
+shader_parameter/mud_color = Color(0.24, 0.16, 0.09, 1)
+shader_parameter/distortion_strength = 0.015
+
+[node name="ColorRect" type="ColorRect" unique_id=1452364199]
+material = SubResource("ShaderMaterial_5ke18")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_i2y3e")
