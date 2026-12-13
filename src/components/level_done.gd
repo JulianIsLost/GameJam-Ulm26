@@ -1,8 +1,9 @@
 extends Node2D
-@export var lvl_id = 0
+var lvl_id = -1
 
 signal tree_tp()
-
+func _ready() -> void:
+	lvl_id = int(str(get_tree().get_first_node_in_group("level").name)[-1])
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	LevelSuccessGlobal.levelDone(lvl_id)
