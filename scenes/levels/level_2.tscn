@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://b3j3bxmvtpoyu" path="res://scenes/components/lantern.tscn" id="5_nt80m"]
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_qpwj6"]
 [ext_resource type="PackedScene" uid="uid://cuol2c68qa15k" path="res://scenes/entities/Delucia.tscn" id="7_ibugp"]
-[ext_resource type="Texture2D" uid="uid://slipmy4kh2oi" path="res://assets/visuals/lantern.png" id="8_8qukl"]
 
 [node name="level_2" type="Node2D" unique_id=893933719 groups=["level"]]
 
@@ -24,10 +23,6 @@ tile_set = ExtResource("1_fiq81")
 [node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("7_ibugp")]
 position = Vector2(499, 160)
 
-[node name="Lantern" type="Sprite2D" parent="." unique_id=1379303912]
-position = Vector2(-36, 313)
-texture = ExtResource("8_8qukl")
-
 [node name="CrystalCluster" parent="." unique_id=1591786961 instance=ExtResource("4_qsp8v")]
 position = Vector2(-269, 776)
 
@@ -35,15 +30,18 @@ position = Vector2(-269, 776)
 position = Vector2(1409, 856)
 flip_h = true
 
+[node name="Lantern" parent="." unique_id=299348924 instance=ExtResource("5_nt80m")]
+position = Vector2(-44, 313)
+
 [node name="CrystalCluster2" parent="." unique_id=1670724572 instance=ExtResource("4_qsp8v")]
 position = Vector2(2474, 552)
 flip_h = true
 
 [node name="Player" parent="." unique_id=1573041837 instance=ExtResource("2_l37oo")]
-position = Vector2(-229, 291)
+position = Vector2(-225, 296)
 
 [node name="Camera" parent="." unique_id=684665437 instance=ExtResource("3_qpwj6")]
-position = Vector2(-35, 138)
+position = Vector2(-26, 161)
 
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_ibugp")]
 position = Vector2(1770, 518)
