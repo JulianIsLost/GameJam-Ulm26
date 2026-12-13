@@ -20,7 +20,7 @@ func create_2d_audio_at_location(location, type: SoundEffectSettings.SOUND_EFFEC
 			new_2D_audio.position = location
 			new_2D_audio.stream = sound_effect_setting.sound_effect
 			new_2D_audio.volume_db = sound_effect_setting.volume
-			new_2D_audio.finished.connect(sound_effect_setting.on_audio_finished())
+			new_2D_audio.finished.connect(sound_effect_setting.on_audio_finished)
 			new_2D_audio.finished.connect(new_2D_audio.queue_free)
 			
 			new_2D_audio.play()
@@ -36,7 +36,7 @@ func create_audio(type: SoundEffectSettings):
 			
 			new_audio.stream = sound_effect_setting.sound_effect
 			new_audio.volume_db = sound_effect_setting.volume
-			new_audio.finished.connect(sound_effect_setting.on_audio_finished())
+			new_audio.finished.connect(sound_effect_setting.on_audio_finished)
 			new_audio.finished.connect(new_audio.queue_free)
 			
 			new_audio.play()

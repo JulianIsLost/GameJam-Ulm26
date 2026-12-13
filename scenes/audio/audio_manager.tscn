@@ -1,6 +1,21 @@
 [gd_scene format=3 uid="uid://cft4am1k30p70"]
 
 [ext_resource type="Script" uid="uid://c7dqkgg4q1wvy" path="res://src/audio/audio_manager.gd" id="1_f113j"]
+[ext_resource type="Script" uid="uid://q45um2w5v0bl" path="res://src/audio/sound_effect_settings.gd" id="2_2ccwd"]
+[ext_resource type="AudioStream" uid="uid://ueaa6qjk4udh" path="res://assets/audio/flattern.mp3" id="3_cfl81"]
+[ext_resource type="AudioStream" uid="uid://cstttief6mdqs" path="res://assets/audio/quietscht.mp3" id="4_85pnb"]
+
+[sub_resource type="Resource" id="Resource_letai"]
+script = ExtResource("2_2ccwd")
+sound_effect = ExtResource("3_cfl81")
+metadata/_custom_type_script = "uid://q45um2w5v0bl"
+
+[sub_resource type="Resource" id="Resource_lr4aj"]
+script = ExtResource("2_2ccwd")
+type = 1
+sound_effect = ExtResource("4_85pnb")
+metadata/_custom_type_script = "uid://q45um2w5v0bl"
 
 [node name="AudioManager" type="Node2D" unique_id=1235804456]
 script = ExtResource("1_f113j")
+sound_effect_settings = Array[ExtResource("2_2ccwd")]([SubResource("Resource_letai"), SubResource("Resource_lr4aj")])
