@@ -53,7 +53,12 @@ func _physics_process(delta: float) -> void:
 		air_strafe_speed = base_air_strafe_speed
 		accelleration = base_accelleration
 		do_slide = base_do_slide
-		
+	
+	if current_bug_id == 0:
+		set_collision_mask_value(8, false)
+	else:
+		set_collision_mask_value(8, true)
+	
 	if Input.is_action_just_pressed("jump") and is_on_ceiling():
 		velocity.y = -jump_velocity
 	#------------------ END BUG SETTINGS
