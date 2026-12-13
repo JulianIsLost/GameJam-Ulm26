@@ -20,6 +20,7 @@ texture = ExtResource("1_r7lvs")
 offset = Vector2(960, 0)
 
 [node name="Midground" type="ParallaxLayer" parent="." unique_id=623342011]
+texture_filter = 1
 motion_scale = Vector2(0.05, 0.05)
 motion_mirroring = Vector2(1920, 0)
 
@@ -45,6 +46,7 @@ offset_bottom = 3408.0
 color = Color(0.27058825, 0.18431373, 0.12156863, 1)
 
 [node name="Forground" type="ParallaxLayer" parent="." unique_id=1195093380]
+texture_filter = 1
 motion_scale = Vector2(0.05, 0)
 motion_mirroring = Vector2(1920, 0)
 
