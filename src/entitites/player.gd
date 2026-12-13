@@ -18,6 +18,9 @@ var is_catching = false
 
 signal player_position(x_position, y_position)
 signal took_damage
+signal mud_splattered(amount: float)
+
+var is_mudded = false
 
 func _ready() -> void:
 	InventoryManager.item_equipped.connect(updateGravity)
@@ -77,6 +80,19 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("jump") and is_on_ceiling():
 		velocity.y = -jump_velocity
+		
+	if current_bug_id == 5 and not is_mudded:
+		is_mudded = true
+		mud_splattered.emit(0.6)
+	
+	if current_bug_id != 5 and is_mudded:
+		is_mudded = false
+		var lvl_id = int(str(get_tree().get_first_node_in_group("level").name)[-1])
+		if lvl_id == 5:
+			print(get_tree())
+			print(get_tree().root.get_children()[-1].get_children()[-1].get_children()[0])
+			var rect = get_tree().root.get_children()[-1].get_children()[-1].get_children()[0]
+			rect.clear_mud()
 	#------------------ END BUG SETTINGS
 
 	if not is_on_floor():

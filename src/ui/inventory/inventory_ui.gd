@@ -82,7 +82,7 @@ func slot_loop(loopPos : int):
 					bugSlot.set_highlight(false)
 				slots[slot].set_highlight(true)
 				set_nameLabel(slot)
-		slot_loop(loopPos + 1)
+		##slot_loop(loopPos + 1)
 		
 func set_nameLabel(index :int):
 	var name = slots[index].item_data.display_name
