@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://340jodwjxt00"]
+
+[ext_resource type="Texture2D" uid="uid://b21he0vqpw8xy" path="res://assets/visuals/crystal.png" id="1_l6udd"]
+
+[sub_resource type="Gradient" id="Gradient_l6udd"]
+offsets = PackedFloat32Array(0, 0.73333335)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0a1c2"]
+gradient = SubResource("Gradient_l6udd")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="CrystalCluster" type="Sprite2D" unique_id=1591786961]
+texture = ExtResource("1_l6udd")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=284319852]
+position = Vector2(2, 4.000001)
+scale = Vector2(1.3125, 1.3125)
+color = Color(0.16470589, 0.29803923, 0.1764706, 1)
+energy = 4.0
+range_layer_min = -100
+texture = SubResource("GradientTexture2D_0a1c2")
