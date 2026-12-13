@@ -5,6 +5,7 @@ signal slot_selected(item: ItemData)
 
 @onready var slot_icon: TextureRect = $SlotIcon
 @onready var animated_sprite: AnimatedSprite2D = $BugIcon
+@onready var highlight_icon: TextureRect = $HighlightIcon
 
 var item_data: ItemData
 
@@ -27,3 +28,10 @@ func setup(item: ItemData, is_equipped: bool) -> void:
 func _on_pressed() -> void:
 	if item_data:
 		slot_selected.emit(item_data)
+		
+func set_highlight(isVisible : bool) -> void:
+	if isVisible:
+		highlight_icon.show()
+	else:
+		highlight_icon.hide()
+	

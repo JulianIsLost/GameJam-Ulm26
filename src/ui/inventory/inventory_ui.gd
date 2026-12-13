@@ -2,9 +2,12 @@ extends Node2D
 
 @onready var window_panel: PanelContainer = $PanelContainer
 @onready var row_container: VBoxContainer = $PanelContainer/TextureRect/MarginContainer/VBoxContainer
+@onready var name_label  = $NameLabelOld 
 
 var fade_tween: Tween
 var slots: Array[ItemSlot] = []
+
+var islooping: bool = false
 
 func _ready() -> void:
 	window_panel.hide()
@@ -34,8 +37,14 @@ func open_menu(duration: float = 0.3) -> void:
 	window_panel.visible = true
 	fade_tween = create_tween()
 	fade_tween.tween_property(window_panel, "modulate:a", 1.0, duration)
+	islooping = true
+	name_label.show()
+	
+	slot_loop(0)
 
 func close_menu(duration: float = 0.3) -> void:
+	islooping = false
+	name_label.hide()
 	if fade_tween:
 		fade_tween.kill()
 	
@@ -61,3 +70,21 @@ func _on_item_selected(item: ItemData) -> void:
 
 func _on_item_equipped(_item: ItemData) -> void:
 	refresh_slots()
+
+func slot_loop(loopPos : int):
+	if (loopPos >= slots.size()):
+		loopPos = 0
+	if(islooping):
+		for slot in range(loopPos, slots.size()):
+			if(slots[slot].animated_sprite.visible):
+				await get_tree().create_timer(3.0).timeout
+				for bugSlot in slots:
+					bugSlot.set_highlight(false)
+				slots[slot].set_highlight(true)
+				set_nameLabel(slot)
+		slot_loop(loopPos + 1)
+		
+func set_nameLabel(index :int):
+	var name = slots[index].item_data.display_name
+	name_label.text = name
+	

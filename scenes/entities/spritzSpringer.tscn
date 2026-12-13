@@ -59,7 +59,7 @@ animations = [{
 [sub_resource type="Resource" id="Resource_14cwe"]
 script = ExtResource("2_cuem1")
 id = 4
-display_name = "Spritz-Springer"
+display_name = "Sprinklelegger"
 sprite_frames = SubResource("SpriteFrames_dtiy2")
 bug_color = Color(0.8901961, 0.89411765, 0.15294118, 1)
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
