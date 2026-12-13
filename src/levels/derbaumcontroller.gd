@@ -13,5 +13,7 @@ func aktivateBranch(lvl_id):
 	branches[lvl_id].get_child(0).aktive = true
 
 func levelDone(lvl_id: int):
-		for i in range(0,lvl_id):
-			aktivateBranch(i)
+	if lvl_id >= 6:
+		lvl_id = 5
+	for i in range(0,lvl_id):
+		aktivateBranch(i)

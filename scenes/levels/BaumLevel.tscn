@@ -170,10 +170,10 @@ lvl_id = 5
 aktive = false
 
 [node name="Ast6" type="Sprite2D" parent="DerBaum/BaumStamm" unique_id=1061433048]
-visible = false
 texture = ExtResource("9_0ird4")
 
 [node name="LevelPortal" parent="DerBaum/BaumStamm/Ast6" unique_id=1076044837 instance=ExtResource("6_nygag")]
+visible = false
 position = Vector2(275, 398)
 lvl_id = 6
 aktive = false
