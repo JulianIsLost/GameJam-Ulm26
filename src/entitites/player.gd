@@ -70,6 +70,11 @@ func _physics_process(delta: float) -> void:
 		set_collision_mask_value(8, false)
 	else:
 		set_collision_mask_value(8, true)
+		
+	if current_bug_id == 4:
+		set_collision_mask_value(7, true)
+	else:
+		set_collision_mask_value(7, false)
 	
 	if Input.is_action_just_pressed("jump") and is_on_ceiling():
 		velocity.y = -jump_velocity

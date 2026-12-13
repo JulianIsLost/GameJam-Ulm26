@@ -21,6 +21,7 @@ position = Vector2(0, 450)
 
 [node name="LevelDone" parent="." unique_id=2071351351 instance=ExtResource("4_um320")]
 position = Vector2(326, -123)
+lvl_id = 4
 
 [node name="Background" parent="." unique_id=954888429 instance=ExtResource("5_glw47")]
 
