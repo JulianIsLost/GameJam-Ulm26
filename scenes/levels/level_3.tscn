@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://dpcev1q45ygkn" path="res://scenes/components/camera.tscn" id="3_frjko"]
 [ext_resource type="PackedScene" uid="uid://boi023exjduim" path="res://scenes/components/level_done.tscn" id="4_f7rt6"]
 [ext_resource type="PackedScene" uid="uid://b8ajdftjyaol8" path="res://scenes/background/background.tscn" id="5_fmg3e"]
+[ext_resource type="PackedScene" uid="uid://cuol2c68qa15k" path="res://scenes/entities/Delucia.tscn" id="6_ftfob"]
 
-[node name="level_3" type="Node2D" unique_id=893933719]
+[node name="level_3" type="Node2D" unique_id=893933719 groups=["level"]]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2123959558]
 texture_filter = 1
@@ -30,3 +31,6 @@ position = Vector2(2015, 333)
 
 [node name="Background" parent="." unique_id=954888429 instance=ExtResource("5_fmg3e")]
 position = Vector2(630, 171)
+
+[node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("6_ftfob")]
+position = Vector2(499, 160)
