@@ -180,7 +180,7 @@ func _input(event):
 			if InventoryManager.equipped_item:
 				InventoryManager.add_item(InventoryManager.equipped_item)
 				InventoryManager.equipped_item = null
-				get_tree().call_deferred("change_scene_to_file","res://scenes/levels/BaumLevel.tscn")
+			get_tree().call_deferred("change_scene_to_file","res://scenes/levels/BaumLevel.tscn")
 
 
 func on_water(body: Node2D) -> void:
