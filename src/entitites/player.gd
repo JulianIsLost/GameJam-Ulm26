@@ -29,6 +29,7 @@ func _ready() -> void:
 func _on_animation_finished() -> void:
 	if animated_sprite.animation == "catch":
 		is_catching = false
+		animated_sprite.offset.x = 0.0
 
 func _physics_process(delta: float) -> void:
 	if (in_water):
@@ -73,7 +74,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 			
 	if Input.is_action_just_pressed("interact") and not is_catching:
-		is_catching = true
+		start_catch()
 
 	if position.y > 1500 or position.y < -2000:
 		on_damage()
@@ -152,7 +153,10 @@ func _input(event):
 func on_water(body: Node2D) -> void:
 	in_water= true
 	
-
+func start_catch() -> void:
+	is_catching = true
+	animated_sprite.stop()
+	animated_sprite.play("catch")
 
 func on_water_exit(body: Node2D) -> void:
 	in_water = false

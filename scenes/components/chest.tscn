@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://buw3mbk1pojo1" path="res://src/components/chest.gd" id="1_wrs7o"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3qoj7"]
-size = Vector2(40, 40)
+[sub_resource type="CircleShape2D" id="CircleShape2D_wrs7o"]
+radius = 100.0
 
 [node name="Chest" type="Area2D" unique_id=1968898995]
 collision_layer = 0
@@ -16,12 +16,4 @@ offset_right = 20.0
 offset_bottom = 20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1907855081]
-shape = SubResource("RectangleShape2D_3qoj7")
-
-[node name="Label" type="Label" parent="." unique_id=12624207]
-visible = false
-offset_left = -27.0
-offset_top = -12.0
-offset_right = 28.0
-offset_bottom = 11.0
-text = "Press E"
+shape = SubResource("CircleShape2D_wrs7o")
