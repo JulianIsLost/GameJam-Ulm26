@@ -47,6 +47,7 @@ script = ExtResource("2_ifwtw")
 id = 5
 display_name = "Timeótheus"
 sprite_frames = SubResource("SpriteFrames_vvoq0")
+bug_color = Color(0.29, 0.29, 0.29, 1)
 metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]

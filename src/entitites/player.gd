@@ -9,16 +9,16 @@ signal player_position(x_position, y_position)
 
 # Base movement constants
 const base_speed = 300.0
-const base_jump_velocity = -550.0
+const base_jump_velocity = -565.0
 const base_air_strafe_speed = 10
 const base_acceleration = 10
 const water_max_speed = 60
 
 # Active movement constants (modified by bugs)
-var speed = 300.0
-var jump_velocity = -550.0
-var air_strafe_speed = 10
-var acceleration = 10
+var speed = base_speed
+var jump_velocity = base_jump_velocity
+var air_strafe_speed = base_air_strafe_speed
+var acceleration = base_acceleration
 var gravity_multiplier = 1
 var is_sliding: bool = false
 

@@ -231,7 +231,7 @@ isGrounded = true
 [node name="Bug36" parent="BugManager" unique_id=2138686586 instance=ExtResource("12_qgi0u")]
 position = Vector2(-5, -1369)
 max_distance = 8
-speed = 8.0
+speed = 3.0
 
 [node name="Bug35" parent="BugManager" unique_id=823729848 instance=ExtResource("22_myatb")]
 position = Vector2(-16, -921)

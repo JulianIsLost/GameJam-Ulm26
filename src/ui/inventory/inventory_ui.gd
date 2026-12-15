@@ -77,11 +77,11 @@ func slot_loop(loopPos : int):
 	if(islooping):
 		for slot in range(loopPos, slots.size()):
 			if(slots[slot].animated_sprite.visible):
-				await get_tree().create_timer(3.0).timeout
 				for bugSlot in slots:
 					bugSlot.set_highlight(false)
 				slots[slot].set_highlight(true)
 				set_nameLabel(slot)
+				await get_tree().create_timer(3.0).timeout
 		##slot_loop(loopPos + 1)
 		
 func set_nameLabel(index :int):
