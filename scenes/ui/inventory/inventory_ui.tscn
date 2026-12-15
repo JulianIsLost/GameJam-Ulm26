@@ -71,7 +71,7 @@ layout_mode = 2
 [node name="ItemSlot7" parent="PanelContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1932509588 instance=ExtResource("2_a0on1")]
 layout_mode = 2
 
-[node name="NameLabelOld" type="Label" parent="." unique_id=1763617393]
+[node name="NameLabel" type="Label" parent="." unique_id=1763617393]
 visible = false
 z_index = 1
 offset_left = -59.0
@@ -83,26 +83,10 @@ label_settings = SubResource("LabelSettings_8pb6k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="NameLabelOld" unique_id=1981116600]
+[node name="ColorRect" type="ColorRect" parent="NameLabel" unique_id=1981116600]
 z_index = -1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(2.973193, 0.54610825)
 color = Color(0.56078434, 0.3372549, 0.23137255, 1)
-
-[node name="NameLabel" type="TextEdit" parent="." unique_id=1642605466]
-visible = false
-custom_minimum_size = Vector2(50, 10)
-offset_left = -24.0
-offset_top = -55.0
-offset_right = 26.0
-offset_bottom = -45.0
-placeholder_text = "Names"
-
-[node name="NameText" type="TextEdit" parent="." unique_id=1884921650]
-visible = false
-offset_left = -63.0
-offset_top = -78.0
-offset_right = 63.0
-offset_bottom = -43.0
