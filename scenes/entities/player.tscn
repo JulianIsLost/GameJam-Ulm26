@@ -7,8 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://cdcfk140de2le" path="res://assets/visuals/entities/margret/jump.png" id="4_5u6hq"]
 [ext_resource type="Texture2D" uid="uid://bs0yfk5vsfuak" path="res://assets/visuals/entities/margret/walk.png" id="4_d4qa6"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vejd"]
-size = Vector2(72, 122)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_excbq"]
+radius = 36.0
+height = 110.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5u6hq"]
 shader = ExtResource("2_d4qa6")
@@ -206,7 +207,7 @@ animations = [{
 size = Vector2(36, 61)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d4qa6"]
-size = Vector2(93, 58)
+size = Vector2(71, 58)
 
 [node name="Player" type="CharacterBody2D" unique_id=1573041837 groups=["player"]]
 collision_layer = 5
@@ -214,9 +215,9 @@ collision_mask = 6
 script = ExtResource("1_d4qa6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1103971349]
-position = Vector2(4, 1.5)
+position = Vector2(-1, 4.5)
 scale = Vector2(0.5, 0.5)
-shape = SubResource("RectangleShape2D_4vejd")
+shape = SubResource("CapsuleShape2D_excbq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=266550501]
 texture_filter = 1
@@ -248,7 +249,7 @@ collision_mask = 0
 priority = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2DNet" unique_id=778413769]
-position = Vector2(-1.5, 2)
+position = Vector2(-0.5, 2)
 shape = SubResource("RectangleShape2D_d4qa6")
 disabled = true
 debug_color = Color(0.8363544, 0.0809597, 0.90849745, 0.41960785)

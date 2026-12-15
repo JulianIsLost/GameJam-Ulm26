@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="2_phnhx"]
 [ext_resource type="Shader" uid="uid://d08ab3b3irl7w" path="res://shaders/dissapear.gdshader" id="3_44upp"]
 [ext_resource type="Texture2D" uid="uid://d3ycv6n2j0kxf" path="res://assets/visuals/entities/sprites/Makrelenkuschler.png" id="3_lumle"]
+[ext_resource type="Texture2D" uid="uid://e7rk4yc5tnjp" path="res://assets/visuals/bugcolor.png" id="4_57ngf"]
 [ext_resource type="Texture2D" uid="uid://cnvntb6o3c7hh" path="res://assets/visuals/entities/sprites/flying_busy-peeper.png" id="5_44upp"]
 [ext_resource type="AudioStream" uid="uid://ueaa6qjk4udh" path="res://assets/audio/flattern.mp3" id="6_lumle"]
 
@@ -53,9 +54,6 @@ metadata/_custom_type_script = "uid://c4xuvnun7vxhq"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_djgmk"]
 radius = 12.0
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m2xr8"]
-load_path = "res://.godot/imported/bugcolor.png-522603d00beff9f267871a98c363ada9.ctex"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k6tgf"]
 resource_local_to_scene = true
@@ -111,7 +109,7 @@ shape = SubResource("CircleShape2D_djgmk")
 [node name="Halo" type="Sprite2D" parent="." unique_id=1535421043]
 texture_filter = 1
 position = Vector2(-1, -1)
-texture = SubResource("CompressedTexture2D_m2xr8")
+texture = ExtResource("4_57ngf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=916624036]
 texture_filter = 1
