@@ -14,6 +14,15 @@ const base_air_strafe_speed = 10
 const base_acceleration = 10
 const water_max_speed = 60
 
+const stall_fall_speed: float = 35.0
+const stall_duration: float = 0.16
+const ground_nudge_speed: float = 160.0
+const nudge_friction: float = 900.0
+
+const coyote_duration: float = 0.12
+const jump_buffer_duration: float = 0.12
+const jump_cut_multiplier: float = 0.5
+
 # Active movement constants (modified by bugs)
 var speed = base_speed
 var jump_velocity = base_jump_velocity
@@ -29,6 +38,12 @@ var current_level_id: int
 var current_bug_id: int
 var in_water: bool = false
 var is_catching: bool = false
+
+var can_air_stall: bool = true
+var stall_timer:float = 0.0
+
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
 
 func _ready() -> void:
 	InventoryManager.item_equipped.connect(_on_item_equipped)
@@ -49,6 +64,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var input_dir = Input.get_axis("move_left", "move_right")
 	
+	_update_jump_timers(delta)
 	_handle_inputs()
 	_update_move_state(input_dir)
 	_apply_movement(delta, input_dir)
@@ -65,15 +81,21 @@ func _physics_process(delta: float) -> void:
 # ==============================================================================
 
 func _update_move_state(input_dir: float) -> void:
-	if not is_on_floor():
+	if not _is_grounded():
 		current_state = State.AIR
 	elif abs(input_dir) > 0.0 or (is_sliding and abs(velocity.x) > 0):
 		current_state = State.WALK
+		_reset_stall()
 	else:
 		current_state = State.IDLE
+		_reset_stall()
 
 func _apply_movement(delta: float, input_dir: int) -> void:
 	_apply_gravity(delta)
+	
+	if is_catching and current_state != State.AIR and not is_sliding:
+		velocity.x = move_toward(velocity.x, 0.0, nudge_friction * delta)
+		return
 	
 	match current_state:
 		State.IDLE:
@@ -90,23 +112,65 @@ func _apply_environment_caps() -> void:
 		velocity.x = clampf(velocity.x, -water_max_speed, water_max_speed)
 
 func _apply_gravity(delta: float) -> void:
-	if not is_on_floor() or not is_on_ceiling():
-		velocity += get_gravity() * gravity_multiplier * delta
+	if not _is_grounded():
+		var is_falling := (gravity_multiplier > 0 and velocity.y > 0.0) or (gravity_multiplier < 0 and velocity.y < 0.0)
+		
+		if stall_timer > 0.0 and is_falling:
+			stall_timer -= delta
+			if gravity_multiplier > 0:
+				velocity.y = min(velocity.y, stall_fall_speed)
+			else:
+				velocity.y = max(velocity.y, -stall_fall_speed)
+		else:
+			stall_timer = max(0.0, stall_timer - delta)
+			velocity += get_gravity() * gravity_multiplier * delta
+
+func _reset_stall() -> void:
+	stall_timer = 0.0
+	can_air_stall = true
+
+func _is_grounded() -> bool:
+	return (gravity_multiplier > 0 and is_on_floor()) or (gravity_multiplier < 0 and is_on_ceiling())
 
 # ==============================================================================
 # ACTIONS & INPUTS
 # ==============================================================================
 
+func _update_jump_timers(delta: float) -> void:
+	if _is_grounded():
+		coyote_timer = coyote_duration
+	else:
+		coyote_timer = max(0.0, coyote_timer - delta)
+		
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_duration
+	else:
+		jump_buffer_timer = max(0.0, jump_buffer_timer - delta)
+
 func _handle_inputs() -> void:
-	if Input.is_action_pressed("jump"):
-		if is_on_floor() and gravity_multiplier > 0:
-			velocity.y = jump_velocity
-		elif is_on_ceiling() and gravity_multiplier < 0:
-			velocity.y = -jump_velocity
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
+		velocity.y = jump_velocity if gravity_multiplier > 0 else -jump_velocity
+		coyote_timer = 0
+		jump_buffer_timer = 0
+	
+	if Input.is_action_just_released("jump"):
+		if gravity_multiplier > 0 and velocity.y < 0.0:
+			velocity.y *= jump_cut_multiplier
+		elif gravity_multiplier < 0 and velocity.y > 0.0:
+			velocity.y *= jump_cut_multiplier
+
 	if Input.is_action_just_pressed("interact") and not is_catching:
 		_start_catch()
 
 func _start_catch() -> void:
+	if current_state == State.AIR:
+		if can_air_stall:
+			can_air_stall = false
+			stall_timer = stall_duration
+	else:
+		var facing = 1 if animated_sprite.flip_h else -1
+		velocity.x += facing * ground_nudge_speed
+	
 	net_hitbox.disabled = false
 	is_catching = true
 	animated_sprite.play("catch")
@@ -114,6 +178,7 @@ func _start_catch() -> void:
 func _on_animation_finished() -> void:
 	match animated_sprite.animation:
 		"catch":
+			net_hitbox.disabled = true
 			is_catching = false
 			current_state = State.IDLE
 
