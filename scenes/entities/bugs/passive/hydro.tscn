@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://cbqukddegnk2m"]
+
+[ext_resource type="Script" uid="uid://b7kmwdg35l8rs" path="res://src/entitites/bug.gd" id="1_q3mlo"]
+[ext_resource type="Resource" uid="uid://b6npaptlcf3yh" path="res://resources/bug_hydro.tres" id="2_yawq1"]
+[ext_resource type="Texture2D" uid="uid://e7rk4yc5tnjp" path="res://assets/visuals/bugcolor.png" id="4_47wc1"]
+[ext_resource type="Shader" uid="uid://d08ab3b3irl7w" path="res://shaders/dissapear.gdshader" id="5_carh8"]
+[ext_resource type="Texture2D" uid="uid://bvwh2ks41ntro" path="res://assets/visuals/entities/sprites/Käfer_hellblau_2.png" id="6_qsofn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mudwt"]
+radius = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nbmn3"]
+resource_local_to_scene = true
+shader = ExtResource("5_carh8")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i845i"]
+atlas = ExtResource("6_qsofn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbhu3"]
+atlas = ExtResource("6_qsofn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djgmk"]
+atlas = ExtResource("6_qsofn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tp0jx"]
+atlas = ExtResource("6_qsofn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdgog"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i845i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbhu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djgmk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tp0jx")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 15.0
+}]
+
+[node name="Hydro" type="Area2D" unique_id=1899584848]
+collision_layer = 16
+collision_mask = 256
+script = ExtResource("1_q3mlo")
+bug_data = ExtResource("2_yawq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=209461702]
+shape = SubResource("CircleShape2D_mudwt")
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=1698095209]
+texture_filter = 1
+texture = ExtResource("4_47wc1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=423306976]
+texture_filter = 1
+material = SubResource("ShaderMaterial_nbmn3")
+sprite_frames = SubResource("SpriteFrames_kdgog")
+animation = &"walk"
+autoplay = "walk"

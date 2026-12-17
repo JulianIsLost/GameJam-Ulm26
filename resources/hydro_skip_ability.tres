@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="HydroSkipAbility" format=3 uid="uid://dh7o1xcexk36r"]
+
+[ext_resource type="Script" uid="uid://3lj6durb3pwc" path="res://src/entitites/abilities/hydro_skip_ability.gd" id="1_dl3tu"]
+
+[resource]
+script = ExtResource("1_dl3tu")
+metadata/_custom_type_script = "uid://3lj6durb3pwc"

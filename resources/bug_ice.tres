@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BugData" format=3 uid="uid://lufx8yr1d0y8"]
+
+[ext_resource type="Resource" uid="uid://bq8py2mxuvqnm" path="res://resources/ice_skate_ability.tres" id="1_momwc"]
+[ext_resource type="Script" uid="uid://db6ue0anfvi4n" path="res://src/resources/bug_data.gd" id="1_q0duu"]
+
+[resource]
+script = ExtResource("1_q0duu")
+bug_ability = ExtResource("1_momwc")
+metadata/_custom_type_script = "uid://db6ue0anfvi4n"

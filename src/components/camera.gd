@@ -20,8 +20,6 @@ func _ready() -> void:
 	player.player_position.connect(move_camera)
 	player.took_damage.connect(on_damage)
 	
-	InventoryManager.item_equipped.connect(new_bug)
-	
 	if get_tree().get_first_node_in_group("level") and get_tree().get_first_node_in_group("level").name != "level_0":
 		show_text()
 	else:
@@ -79,7 +77,3 @@ func show_text():
 
 func hide_text():
 	find_child("TextEdit").visible = false
-	
-func new_bug(an_item):
-	if an_item.id == 3:
-		wonky_mode = true

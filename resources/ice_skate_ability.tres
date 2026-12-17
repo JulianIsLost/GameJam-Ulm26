@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="IceSkateAbility" format=3 uid="uid://bq8py2mxuvqnm"]
+
+[ext_resource type="Script" uid="uid://dntttpygchn12" path="res://src/entitites/abilities/ice_skate_ability.gd" id="1_r0k7o"]
+
+[resource]
+script = ExtResource("1_r0k7o")
+metadata/_custom_type_script = "uid://dntttpygchn12"

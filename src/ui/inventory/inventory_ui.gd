@@ -19,7 +19,7 @@ func _ready() -> void:
 				child.slot_selected.connect(_on_item_selected)
 	
 	InventoryManager.inventory_updated.connect(refresh_slots)
-	InventoryManager.item_equipped.connect(_on_item_equipped)
+	InventoryManager.loadout_changed.connect(_on_item_equipped)
 	refresh_slots()
 
 func toggle_menu() -> void:
@@ -54,21 +54,21 @@ func close_menu(duration: float = 0.3) -> void:
 	fade_tween.tween_callback(window_panel.hide)
 
 func refresh_slots() -> void:
-	var items: Array[ItemData] = InventoryManager.collected_items
+	var bugs: Array[BugData] = InventoryManager.collected_items
 	
 	for i in slots.size():
-		if i < items.size():
-			var item: ItemData = items[i]
-			var is_equipped: bool = (InventoryManager.equipped_item == item)
-			slots[i].setup(item, is_equipped)
+		if i < bugs.size():
+			var bug: BugData = bugs[i]
+			var is_equipped: bool = (InventoryManager.passive_bug == bug) or (InventoryManager.active_bug == bug)
+			slots[i].setup(bug, is_equipped)
 		else:
 			slots[i].setup(null, false)
 
-func _on_item_selected(item: ItemData) -> void:
-	if item != null:
-		InventoryManager.equip_item(item)
+func _on_item_selected(bug: BugData) -> void:
+	if bug != null:
+		InventoryManager.equip_bug(bug)
 
-func _on_item_equipped(_item: ItemData) -> void:
+func _on_item_equipped(_bug: BugData) -> void:
 	refresh_slots()
 
 func slot_loop(loopPos : int):
@@ -85,6 +85,6 @@ func slot_loop(loopPos : int):
 		##slot_loop(loopPos + 1)
 		
 func set_nameLabel(index :int):
-	var name = slots[index].item_data.display_name
+	var name = slots[index].bug_data.bug_name
 	name_label.text = name
 	

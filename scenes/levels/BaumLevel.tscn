@@ -24,7 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://dfplty2spv6yi" path="res://scenes/entities/ameise.tscn" id="14_bdlgv"]
 [ext_resource type="PackedScene" uid="uid://4vbpqf1lxao3" path="res://scenes/entities/schwupsiWanze.tscn" id="14_madtq"]
 [ext_resource type="PackedScene" uid="uid://6enqx5k5kkri" path="res://scenes/entities/spritzSpringer.tscn" id="16_avpwv"]
-[ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/components/item_data.gd" id="22_0ird4"]
+[ext_resource type="Script" uid="uid://c4xuvnun7vxhq" path="res://src/resources/item_data.gd" id="22_0ird4"]
 [ext_resource type="PackedScene" uid="uid://b3j3bxmvtpoyu" path="res://scenes/components/lantern.tscn" id="22_g0b4s"]
 [ext_resource type="PackedScene" uid="uid://c1kf70bftlr28" path="res://scenes/entities/Delucia2.tscn" id="22_myatb"]
 [ext_resource type="Texture2D" uid="uid://uoeb0nt2cn2p" path="res://assets/visuals/entities/sprites/makrelenkuschlerlaufen.png" id="23_guqft"]

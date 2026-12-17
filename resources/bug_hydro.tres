@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BugData" format=3 uid="uid://b6npaptlcf3yh"]
+
+[ext_resource type="Script" uid="uid://db6ue0anfvi4n" path="res://src/resources/bug_data.gd" id="1_cxuv7"]
+[ext_resource type="Script" uid="uid://3lj6durb3pwc" path="res://src/entitites/abilities/hydro_skip_ability.gd" id="1_n2n54"]
+[ext_resource type="Texture2D" uid="uid://ctm2rla1l74cj" path="res://assets/visuals/entities/sprites/Käfer_hellblau_1.png" id="2_ygmq7"]
+
+[sub_resource type="Resource" id="Resource_dga24"]
+script = ExtResource("1_n2n54")
+metadata/_custom_type_script = "uid://3lj6durb3pwc"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xyux"]
+atlas = ExtResource("2_ygmq7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blq1h"]
+atlas = ExtResource("2_ygmq7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p6k7"]
+atlas = ExtResource("2_ygmq7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvdr3"]
+atlas = ExtResource("2_ygmq7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1qjyx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xyux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blq1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6p6k7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvdr3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_cxuv7")
+bug_name = "Hydro"
+bug_color = Color(0, 0.627451, 0.7254902, 1)
+icon = SubResource("SpriteFrames_1qjyx")
+ability = SubResource("Resource_dga24")
+metadata/_custom_type_script = "uid://db6ue0anfvi4n"

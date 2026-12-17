@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://wtp3i2hr13bq"]
 
-[ext_resource type="PackedScene" uid="uid://dfplty2spv6yi" path="res://scenes/entities/ameise.tscn" id="1_3p04p"]
 [ext_resource type="TileSet" uid="uid://53lam06del37" path="res://assets/visuals/alle_tiles.tres" id="1_fiq81"]
 [ext_resource type="PackedScene" uid="uid://n8btunis8ymh" path="res://scenes/components/darkener.tscn" id="1_ibugp"]
 [ext_resource type="PackedScene" uid="uid://ustxexmj32ca" path="res://scenes/entities/player.tscn" id="2_l37oo"]
@@ -45,10 +44,6 @@ func clear_mud() -> void:
 "
 
 [node name="level_2" type="Node2D" unique_id=893933719 groups=["level"]]
-
-[node name="Bug" parent="." unique_id=1353190455 instance=ExtResource("1_3p04p")]
-position = Vector2(691, 88)
-isGrounded = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2123959558]
 texture_filter = 1

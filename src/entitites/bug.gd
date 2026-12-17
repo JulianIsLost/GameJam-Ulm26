@@ -4,7 +4,7 @@ extends Area2D
 @export var radius_y: float = 24.0 # Vertical orbit radius
 @export var angular_speed: float = 3.0 # Radians per second
 
-@export var item_data: ItemData
+@export var bug_data: BugData
 @export var isGrounded: bool
 @export var swap_axes: bool = false
 @export var max_distance = 1
@@ -25,24 +25,9 @@ func _ready() -> void:
 	center_position = position # Anchor center
 	area_entered.connect(_on_area_entered)
 	angle = randf() * TAU
-	
-	if item_data == null:
-		item_data = create_item()
-	
-	find_child("Halo").self_modulate = item_data.bug_color
 
-func create_item() -> ItemData:
-	var fallback := ItemData.new()
-	fallback.id = -1
-	fallback.display_name = "Test Item"
-	fallback.description = "Placeholder item for testing."
 	
-	var placeholder_icon := PlaceholderTexture2D.new()
-	placeholder_icon.size = Vector2(32, 32)
-	fallback.icon = placeholder_icon
-	fallback.bug_hue = 0.0
-	
-	return fallback
+	find_child("Halo").self_modulate = bug_data.bug_color
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -87,8 +72,9 @@ func _physics_process(delta: float) -> void:
 		old_y = position.y
 
 func _on_area_entered(body: Node2D) -> void:
+	print("Net overlapped: ", body.name, " groups: ", body.get_groups())
 	if body.is_in_group("playerNet"):
-		InventoryManager.find_item(item_data)
+		InventoryManager.catch_bug(bug_data)
 		
 		$CollisionShape2D.set_deferred("disabled", true)
 	
